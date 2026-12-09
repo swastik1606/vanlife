@@ -1,17 +1,17 @@
 import sql from './db.js'
 
-async function createUsersTable(){
-    try{
+async function createUsersTable() {
+    try {
         await sql`
-    create table if not exists users(
-        id serial primary key,
-        name text not null,
-        email text unique not null,
-        created_at timestamp default now()
+            create table if not exists users(
+            id serial primary key,
+            name text not null,
+            email text unique not null,
+            created_at timestamp default now()
     )`
-    } catch(err){
+    } catch (err) {
         console.log(err)
-    } finally{
+    } finally {
         await sql.end()
     }
 }

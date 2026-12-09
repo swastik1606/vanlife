@@ -1,11 +1,16 @@
-import dotenv from 'dotenv' 
+import dotenv from 'dotenv'
 import postgres from 'postgres'
 import path from 'node:path'
+import pg from 'pg'
 
-dotenv.config({path: path.join(import.meta.dirname, '../.env')})
+dotenv.config({ path: path.join(import.meta.dirname, '../.env') })
 
 const connectionString = process.env.DATABASE_URL
-console.log(connectionString)
 const sql = postgres(connectionString)
+
+export const pool = new pg.Pool({
+    connectionString,
+    ssl: { rejectUnauthorized: false }
+})
 
 export default sql

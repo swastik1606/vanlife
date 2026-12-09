@@ -11,7 +11,7 @@ async function createVansTable() {
             imageUrl text not null,
             imagePublicUrl text not null,
             type text not null,
-            host_id int references users(id) 
+            host_id int references hosts(host_id) 
         )
         `
     } catch (err) {

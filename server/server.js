@@ -2,6 +2,8 @@ import epxress from 'express'
 import dotenv from 'dotenv'
 import session from 'express-session'
 import cors from 'cors'
+import connectPgSimple from 'connect-pg-simple'
+import { pool } from './sql/db.js'
 import { authRouter } from './routes/authRouter.js'
 
 dotenv.config()
@@ -9,10 +11,12 @@ dotenv.config()
 const app = epxress()
 const PORT = 8000
 const secret = process.env.SESSION_SECRET
+const PgSession = connectPgSimple(session)
 
 app.use(cors())
 app.use(epxress.json())
 app.use(session({
+    store: new PgSession({ pool, createTableIfMissing: true }),
     secret: secret,
     resave: false,
     saveUninitialized: true,
@@ -25,4 +29,4 @@ app.use(session({
 
 app.use('/auth', authRouter)
 
-app.listen(() => console.log(`listening on port ${PORT}`), PORT)
+app.listen(PORT, () => console.log(`listening on port ${PORT}`))
