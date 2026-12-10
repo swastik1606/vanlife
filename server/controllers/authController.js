@@ -53,8 +53,8 @@ export async function loginUser(req, res) {
 
         const isValidPass = await bcrypt.compare(password, user[0].password)
 
-        if(!isValidPass){
-            return res.status(401).json({error: "Invalid Password!"})
+        if (!isValidPass) {
+            return res.status(401).json({ error: "Invalid Password!" })
         }
 
         req.session.userId = user[0].id
@@ -66,13 +66,13 @@ export async function loginUser(req, res) {
     }
 }
 
-export async function logoutUser() {
-    if(!req.session.userId){
-        return res.status(400).json({error: "You are not logged in!"})
+export async function logoutUser(req, res) {
+    if (!req.session.userId) {
+        return res.status(400).json({ error: "You are not logged in!" })
     }
 
-    req.session.destroy(()=>{
-        res.status(200).json({message: "User logged out!"})
+    req.session.destroy(() => {
+        res.status(200).json({ message: "User logged out!" })
         console.log("user logged out!")
     })
 }
