@@ -1,15 +1,36 @@
-import { NavLink } from "react-router-dom"
+import React from "react"
+import { NavLink, Link } from "react-router-dom"
 
 export default function Header() {
+    const [isLoggedIn, setIsLoggedIn] = React.useState(false)
+
+    React.useState(() => {
+        const getUser = async () => {
+            const res = await fetch('/auth/me')
+            const data = await res.json()
+            setIsLoggedIn(data.id ? true : false)
+        }
+        getUser()
+    }, [])
+
+    console.log(isLoggedIn)
+
+    async function logoutUser() {
+        const res = await fetch('/auth/logout')
+        const data = await res.json()
+        setIsLoggedIn(false)
+    }
+
     return (
         <header>
-            <h1>#VANLIFE</h1>
+            <h1><Link to='/'>#VANLIFE</Link></h1>
             <nav>
-                <p>Host</p>
-                <p>About</p>
-                <p>Vans</p>
+                {isLoggedIn ? <NavLink to='/host'>Host</NavLink> : null}
+                <NavLink to='/about'>About</NavLink>
+                <NavLink to='/vans'>Vans</NavLink>
                 <NavLink to='/register'><i className="fa-regular fa-circle-user"></i></NavLink>
+                {isLoggedIn ? <button onClick={logoutUser}>Logout</button> : null}
             </nav>
-        </header>
+        </header >
     )
 }
