@@ -1,4 +1,5 @@
 import React from "react"
+import { Link } from "react-router-dom"
 
 export default function VanList(props) {
     const [vans, setVans] = React.useState([])
@@ -20,21 +21,30 @@ export default function VanList(props) {
     const vanEl = vans.map((van) => {
         return (
             <div key={van.van_id} className="van-el">
-                <img src={van.image_url} />
                 <div className="left-div">
-                    <h3>{van.name}</h3>
-                    <span>{van.visibility}</span>
-                    <p>{van.price}</p>
+                    <img src={van.image_url} />
+                    <div className="inner-div">
+                        <h3>{van.name}</h3>
+                        <p className={van.visibility === 'private' ? 'private-van-tag' : 'public-van-tag'} id="visibility">{van.visibility}</p>
+                        <p id="van-price">${van.price}/day</p>
+                    </div>
                 </div>
-                <p>Edit</p>
-                <p>View</p>
+                <div className="right-div">
+                    <p>Edit</p>
+                    <p>View</p>
+                </div>
             </div>
         )
     })
 
     return (
-        <>
-            {vanEl}
-        </>
+        <div className="van-list">
+            {vans.length === 0 ?
+                <div className="van-list-reminder">
+                    <h2>You don't have any vans listed yet!</h2>
+                    <button id="create-van-btn"><Link to='/host/vans/create'>+ Create</Link></button>
+                </div>
+            : vanEl}
+        </div>
     )
 } 

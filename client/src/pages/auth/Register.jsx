@@ -41,7 +41,7 @@ export default function Register() {
                 <input type="password" id="password" name="password" placeholder="Password" required pattern='/^[a-zA-Z0-9]{1,20}$/' />
                 <button type="submit" id="submit-btn">Register</button>
             </form>
-            <p>Already have an account? <Link to='/login'>Login in here</Link></p>
+            <p>Already have an account? <Link style={{ color: '#FF8C38', cursor: "pointer" }} to='/login'>Login in here</Link></p>
             <p>{errorMsg}</p>
         </div>
     )

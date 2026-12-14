@@ -59,11 +59,14 @@ export default function Dashboard() {
                             <h3>Your listed Vans</h3>
                             <p><Link to='vans'>View all</Link></p>
                         </div>
-                        <VanList max={3}/>
+                        <VanList max={3} />
                     </div>
                 </div>
                 :
-                <button onClick={registerHost}>Become host</button>
+                <div className="host-init-dash">
+                    <h1>Want to list your vans?</h1>
+                    <button id="become-host-btn" onClick={registerHost}>Become host</button>
+                </div>
             }
             <p id="error-txt">{errorTxt}</p>
         </>

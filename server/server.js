@@ -1,5 +1,5 @@
 import dotenv from 'dotenv'
-import epxress from 'express'
+import express from 'express'
 import session from 'express-session'
 import cors from 'cors'
 import connectPgSimple from 'connect-pg-simple'
@@ -11,13 +11,13 @@ import { vansRouter } from './routes/vansRouter.js'
 
 dotenv.config()
 
-const app = epxress()
+const app = express()
 const PORT = 8000
 const secret = process.env.SESSION_SECRET
 const PgSession = connectPgSimple(session)
 
 app.use(cors())
-app.use(epxress.json())
+app.use(express.json())
 app.use(session({
     store: new PgSession({ pool, createTableIfMissing: true }),
     secret: secret,
