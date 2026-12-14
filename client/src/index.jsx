@@ -6,6 +6,10 @@ import Login from './pages/auth/Login'
 import Home from './pages/Home'
 import Vans from './pages/Vans'
 import About from './pages/About'
+import HostLayout from './components/HostLayout'
+import Dashboard from './pages/host/Dashboard'
+import HostVans from './pages/host/Vans'
+import Reviews from './pages/host/Reviews'
 
 function App() {
   return (
@@ -13,10 +17,17 @@ function App() {
       <Routes>
         <Route path='/' element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path='/register' element={<Register />} />
-          <Route path='/login' element={<Login />} />
-          <Route path='/vans' element={<Vans />} />
-          <Route path='/about' element={<About />} />
+          <Route path='register' element={<Register />} />
+          <Route path='login' element={<Login />} />
+          <Route path='vans' element={<Vans />} />
+          <Route path='about' element={<About />} />
+
+          <Route path='host' element={<HostLayout />}>
+            <Route index element={<Dashboard />} />
+            <Route path='vans' element={<HostVans />} />
+            <Route path='reviews' element={<Reviews />} />
+          </Route>
+          
         </Route>
       </Routes>
     </BrowserRouter>

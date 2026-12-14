@@ -19,12 +19,11 @@ export default function Login() {
                 })
             })
             const data = await res.json()
-            console.log(data)
             if (!res.ok) {
                 setErrorMsg(data.error)
             } else {
                 setErrorMsg(data.message)
-                setTimeout(() => window.location.href = '/', 2000)
+                // setTimeout(() => window.location.href = '/', 2000)
             }
         } catch (err) {
             console.log(err)

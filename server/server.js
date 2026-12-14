@@ -5,6 +5,7 @@ import cors from 'cors'
 import connectPgSimple from 'connect-pg-simple'
 import { pool } from './sql/db.js'
 import { authRouter } from './routes/authRouter.js'
+import { hostAuthRouter } from './routes/hostAuthRouter.js'
 
 dotenv.config()
 
@@ -28,5 +29,6 @@ app.use(session({
 }))
 
 app.use('/auth', authRouter)
+app.use('/auth/host', hostAuthRouter)
 
 app.listen(PORT, () => console.log(`listening on port ${PORT}`))

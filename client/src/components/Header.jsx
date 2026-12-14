@@ -28,7 +28,7 @@ export default function Header() {
                 {isLoggedIn ? <NavLink to='/host'>Host</NavLink> : null}
                 <NavLink to='/about'>About</NavLink>
                 <NavLink to='/vans'>Vans</NavLink>
-                <NavLink to='/register'><i className="fa-regular fa-circle-user"></i></NavLink>
+                {isLoggedIn ? null : <NavLink to='/register'><i className="fa-regular fa-circle-user"></i></NavLink>}
                 {isLoggedIn ? <button onClick={logoutUser}>Logout</button> : null}
             </nav>
         </header >
