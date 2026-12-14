@@ -3,7 +3,9 @@ import multer from 'multer'
 import { createVan, getVans, getHostVans } from '../controllers/vansController.js'
 
 export const vansRouter = express.Router()
-const upload = multer({ storage: multer.memoryStorage() })
+const upload = multer({
+    storage: multer.memoryStorage()
+})
 
 // host routes
 vansRouter.post('/create', upload.single('image'), createVan)

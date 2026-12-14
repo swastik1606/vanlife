@@ -8,7 +8,6 @@ export async function createVan(req, res) {
     if (!name || !type || !price || !description || !visibility) {
         return res.status(400).json({ error: "Please fill all required fields" })
     }
-    console.log(name, type, price, description, visibility)
 
     try {
         if (!req.session.userId) {
@@ -27,6 +26,10 @@ export async function createVan(req, res) {
             const file = req.file
             if (!file) {
                 return res.status(400).json({ error: "Image is required!" })
+            }
+
+            if(file.size>4*1024*1024){
+                return res.status(400).json({error: "Image cannot be over 4MB!"})
             }
 
             const dataURI = `data:${file.mimetype};base64,${file.buffer.toString('base64')}`

@@ -24,6 +24,10 @@ a {
   cursor: pointer;
 }
 
+input::placeholder, textarea{
+  font-family: inherit;
+}
+
 /* main-nav */
 
 header {
@@ -200,7 +204,7 @@ header nav #logout-btn {
   margin-top: 30px;
 }
 
-.host-dash .vans-div .top-div p{
+.host-dash .vans-div .top-div p {
   font-size: 0.75rem;
 }
 
@@ -330,7 +334,7 @@ header nav #logout-btn {
   font-size: 1.65rem;
 }
 
-.van-list-reminder{
+.van-list-reminder {
   text-align: center;
   background-color: white;
   padding: 2em 0;
@@ -338,7 +342,7 @@ header nav #logout-btn {
   margin-top: 70px;
 }
 
-.van-list-reminder h2{
+.van-list-reminder h2 {
   margin-top: 0;
   font-size: 1.45rem;
 }
@@ -394,6 +398,76 @@ header nav #logout-btn {
   border: none;
   font-weight: 600;
   margin-top: 15px;
+}
+
+/* create van form */
+
+#create-van-form{
+  gap: 10px;
+  margin-top: 15px !important;
+}
+
+#create-van-form {
+  #name,
+  #price,
+  #type,
+  #description,
+  #visibility,
+  .file-upload-div {
+    border: 1px solid #D1D5DB;
+    padding: 0.5em;
+    font-family: inherit;
+    border-radius: 6px;
+  }
+}
+
+#create-van-form .price-type-div{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#create-van-form .price-type-div span{
+  font-size: 0.8rem;
+}
+
+#create-van-form .price-type-div input{
+  width: 60px;
+  margin-left: 3px;
+  margin-right: 3px;
+}
+
+#create-van-form #type{
+  width: 60%;
+}
+
+#create-van-form #description{
+  resize: none;
+  height: 80px;
+}
+
+#create-van-form .file-upload-div{
+  background-color: white;
+}
+
+#create-van-form .file-upload-div input{
+  display: none;
+}
+
+#create-van-form .file-upload-div span{
+  font-size: 0.8rem;
+  margin-left: 7px;
+}
+
+#create-van-form #submit-btn{
+  background-color: #FF8C38;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 1em;
+  border-radius: 6px;
+  margin-top: 20px;
 }
 
 footer {
