@@ -8,7 +8,7 @@ export default function Login() {
         const user = Object.fromEntries(formData)
         try {
             console.log(user.email, user.password)
-            const res = await fetch('/auth/login', {
+            const res = await fetch('/api/auth/login', {
                 method: "POST",
                 headers: {
                     'Content-Type': 'application/json'
@@ -23,7 +23,7 @@ export default function Login() {
                 setErrorMsg(data.error)
             } else {
                 setErrorMsg(data.message)
-                // setTimeout(() => window.location.href = '/', 2000)
+                setTimeout(() => window.location.href = '/', 2000)
             }
         } catch (err) {
             console.log(err)

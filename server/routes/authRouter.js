@@ -12,7 +12,7 @@ authRouter.get('/me', getUser)
 async function getUser(req, res) {
     try {
         const user = await sql`select * from users where id=${req.session.userId}`
-        console.log(user)
+        // console.log(user)
         return res.status(200).json({ id: user[0].id, name: user[0].name, email: user[0].email })
     } catch(err){
         console.log(err)

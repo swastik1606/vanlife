@@ -23,7 +23,7 @@ export async function regUser(req, res) {
     try {
         const existing = await sql`select * from users where email=${email}`
         if (existing.length > 0) {
-            return res.status(400).json({ error: "Email already exists, please use a new email or login!" })
+            return res.status(409).json({ error: "Email already exists, please use a new email or login!" })
         }
 
         const hashedPassword = await bcrypt.hash(password, 10)
@@ -68,7 +68,7 @@ export async function loginUser(req, res) {
 
 export async function logoutUser(req, res) {
     if (!req.session.userId) {
-        return res.status(400).json({ error: "You are not logged in!" })
+        return res.status(401).json({ error: "You are not logged in!" })
     }
 
     req.session.destroy(() => {

@@ -7,7 +7,7 @@ export default function Register() {
     async function regUser(formData) {
         const user = Object.fromEntries(formData)
         try {
-            const res = await fetch('/auth/register', {
+            const res = await fetch('/api/auth/register', {
                 method: "POST",
                 headers: {
                     'Content-Type': 'application/json'

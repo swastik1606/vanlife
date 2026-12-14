@@ -28,7 +28,7 @@ app.use(session({
     }
 }))
 
-app.use('/auth', authRouter)
-app.use('/auth/host', hostAuthRouter)
+app.use('/api/auth', authRouter)
+app.use('/api/host', hostAuthRouter)
 
 app.listen(PORT, () => console.log(`listening on port ${PORT}`))

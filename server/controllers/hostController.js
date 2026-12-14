@@ -3,15 +3,18 @@ import sql from "../sql/db.js"
 export async function regHost(req, res) {
 
     try {
-        const user = await sql`select * from users where id=${req.session.user_id || 1}`
+        if (!req.session.userId) {
+            return res.status(401).json({ error: "You need to be logged in before you can become a host!" })
+        }
+        const user = await sql`select * from users where id=${req.session.userId}`
         if (!user) {
-            console.log('not logged in!')
-            return res.status(400).json({ error: "You need to login to become a host!" })
+            return res.status(404).json({ error: "Your account does not exist!" })
         }
         const isExisting = await sql`select * from hosts where user_id=${user[0].id}`
-        if (isExisting) {
-            return res.status(400).json({ message: "You are already registered as a host!" })
+        if (isExisting.length>1) {
+            return res.status(409).json({ message: "You are already registered as a host!" })
         }
+        console.log(user)
 
         await sql`insert into hosts(name, email, user_id) values(${user[0].name}, ${user[0].email}, ${user[0].id})`
         return res.status(200).json({ message: "Registered as a host!" })
@@ -24,12 +27,15 @@ export async function regHost(req, res) {
 
 export async function getHost(req, res) {
     try {
-        const host= await sql`select * from hosts where user_id=${req.session.user_id || 1}`
-        if(!host){
-            return res.status(400).json({error: "You need to register as a host first!"})
+        if (!req.session.userId) {
+            return res.status(401).json({ error: "You need to be logged in!" })
+        }
+        const host = await sql`select * from hosts where user_id=${req.session.userId}`
+        if (host.length===0) {
+            return res.status(400).json({ error: "You need to register as a host first!" })
         }
 
-        return res.status(200).json({name: host[0].name, host_id: host[0].host_id})
+        return res.status(200).json({ name: host[0].name, host_id: host[0].host_id })
 
     } catch (err) {
         console.log(err)

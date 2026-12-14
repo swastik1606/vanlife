@@ -2,29 +2,65 @@ import React from "react"
 import { Link } from "react-router-dom"
 
 export default function Dashboard() {
+    const [isHost, setIsHost] = React.useState(false)
     const [user, setUser] = React.useState('')
+    const [errorTxt, setErrorTxt]= React.useState('')
 
-    React.useState(() => {
-        const getUser = async () => {
-            const res = await fetch('/auth/me')
-            const user = await res.json()
-            setUser(user)
+    React.useEffect(() => {
+        const getHost = async () => {
+            const res = await fetch('/api/host/me')
+            const data = await res.json()
+            if(!res.ok){
+                setErrorTxt(data.error)
+                return setIsHost(false)
+            }
+            console.log(data)
+            setIsHost(true)
         }
+
+        const getUser = async () => {
+            const res = await fetch('/api/auth/me')
+            const data = await res.json()
+            setUser(data)
+        }
+
+        getHost()
         getUser()
     }, [])
 
+    async function registerHost() {
+        const res = await fetch('/api/host/register')
+        const data = await res.json()
+        if(!res.ok){
+            setErrorTxt(data.error)
+            return res.status===401 ? setTimeout(()=>{
+                window.location.href='/login'
+            },2000) : null
+        }
+        setIsHost(true)
+        console.log(data)
+    }
+
     return (
-        <div className="host-dash">
-            <h2>Welcome {user.name}!</h2>
-            <div className="review-div">
-                <h3>Review Score </h3>
-                <p><i className="fa-solid fa-star"></i> x/5</p>
-                <p><Link to='reviews'>Details</Link></p>
-            </div>
-            <div className="vans-div">
-                <h3>Your listed Vans</h3>
-                <p><Link to='vans'>View all</Link></p>
-            </div>
-        </div>
+        <>
+            {isHost ?
+                <div className="host-dash">
+                    <h2>Welcome {user.name}!</h2>
+                    <div className="review-div">
+                        <h3>Review Score </h3>
+                        <p><i className="fa-solid fa-star"></i> x/5</p>
+                        <p><Link to='reviews'>Details</Link></p>
+                    </div>
+                    <div className="vans-div">
+                        <h3>Your listed Vans</h3>
+                        <p><Link to='vans'>View all</Link></p>
+                    </div>
+                </div>
+                :
+                <button onClick={registerHost}>Become host</button>
+            }
+            <p id="error-txt">{errorTxt}</p>
+        </>
+
     )
 }

@@ -6,8 +6,9 @@ export default function Header() {
 
     React.useState(() => {
         const getUser = async () => {
-            const res = await fetch('/auth/me')
+            const res = await fetch('/api/auth/me')
             const data = await res.json()
+            console.log(data)
             setIsLoggedIn(data.id ? true : false)
         }
         getUser()
@@ -16,7 +17,7 @@ export default function Header() {
     console.log(isLoggedIn)
 
     async function logoutUser() {
-        const res = await fetch('/auth/logout')
+        const res = await fetch('/api/auth/logout')
         const data = await res.json()
         setIsLoggedIn(false)
     }
