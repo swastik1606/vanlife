@@ -52,9 +52,28 @@ export async function createVan(req, res) {
     }
 }
 
+export async function getHostVans(req, res) {
+    try {
+        if (!req.session.userId) {
+            return res.status(401).json({ error: "You need to be logged in to access host vans!" })
+        }
+        const host = await sql`select * from hosts where user_id=${req.session.userId}`
+        if (!host) {
+            return res.status(401).json({ error: "You need to be a host to inspect your vans!" })
+        }
+
+        const vans = await sql`select * from vans where host_id=${host[0].host_id}`
+        return res.status(200).json(vans)
+
+    } catch (err) {
+        console.log(err)
+        return res.status(400).json({ error: 'There was an error while fetching host vans!' })
+    }
+}
+
 export async function getVans(req, res) {
     try {
-        const vans = await sql`select * from vans`
+        const vans = await sql`select * from vans where visibility='public'`
         return res.status(200).json(vans)
     } catch (err) {
         console.log(err)

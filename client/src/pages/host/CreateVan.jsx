@@ -4,7 +4,6 @@ export default function CreateVan() {
     const [errorTxt, setErrorTxt] = React.useState('')
 
     async function createVan(formData) {
-        // const { name, type, price, description, visibility, image } = Object.fromEntries(formData)
         const res = await fetch('/api/vans/create', {
             method: "POST",
             body: formData
@@ -13,6 +12,9 @@ export default function CreateVan() {
 
         if (!res.ok) {
             return setErrorTxt(data.error)
+        } else {
+            setErrorTxt(data.message)
+            return setTimeout(() => { window.location.href = '/host/vans' }, 2000)
         }
 
         console.log(data)
@@ -22,7 +24,7 @@ export default function CreateVan() {
         <div className="create-van-div">
             <h1>Create a new van!</h1>
             <form action={createVan} id="create-van-form">
-                <input type="text" name="name" id="name" placeholder="Enter a name"/>
+                <input type="text" name="name" id="name" placeholder="Enter a name" />
                 <select name="type" id="type">
                     <option selected disabled value=''>Choose a type</option>
                     <option value="luxury">Luxury</option>

@@ -1,5 +1,6 @@
 import React from "react"
 import { Link } from "react-router-dom"
+import VanList from "./components/VanList.jsx"
 
 export default function Dashboard() {
     const [isHost, setIsHost] = React.useState(false)
@@ -58,6 +59,7 @@ export default function Dashboard() {
                             <h3>Your listed Vans</h3>
                             <p><Link to='vans'>View all</Link></p>
                         </div>
+                        <VanList max={3}/>
                     </div>
                 </div>
                 :
