@@ -11,7 +11,7 @@ export async function regHost(req, res) {
             return res.status(404).json({ error: "Your account does not exist!" })
         }
         const isExisting = await sql`select * from hosts where user_id=${user[0].id}`
-        if (isExisting.length>1) {
+        if (isExisting.length>0) {
             return res.status(409).json({ message: "You are already registered as a host!" })
         }
         console.log(user)

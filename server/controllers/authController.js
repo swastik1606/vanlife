@@ -8,7 +8,7 @@ export async function regUser(req, res) {
 
     name = name.trim()
 
-    if (!name, !email, !password) {
+    if (!name || !email || !password) {
         return res.status(400).json({ error: "Please enter all required fields!" })
     }
 
@@ -40,7 +40,7 @@ export async function regUser(req, res) {
 export async function loginUser(req, res) {
     let { email, password } = req.body
 
-    if (!email, !password) {
+    if (!email || !password) {
         return res.status(400).json({ error: "Please enter all required fields!" })
     }
 

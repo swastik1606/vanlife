@@ -16,7 +16,7 @@ export async function createVan(req, res) {
         }
 
         const host = await sql`select * from hosts where user_id=${req.session.userId}`
-        if (!host) {
+        if (host.length===0) {
             return res.status(401).json({ error: "You need to be a host to create a van!" })
         }
 

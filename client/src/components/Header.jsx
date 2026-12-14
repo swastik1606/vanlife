@@ -4,7 +4,7 @@ import { NavLink, Link } from "react-router-dom"
 export default function Header() {
     const [isLoggedIn, setIsLoggedIn] = React.useState(false)
 
-    React.useState(() => {
+    React.useEffect(() => {
         const getUser = async () => {
             const res = await fetch('/api/auth/me')
             const data = await res.json()
