@@ -16,6 +16,8 @@ const PORT = 8000
 const secret = process.env.SESSION_SECRET
 const PgSession = connectPgSimple(session)
 
+app.set('trust proxy', 1)
+
 app.use(cors())
 app.use(express.json())
 app.use(session({
@@ -25,7 +27,8 @@ app.use(session({
     saveUninitialized: true,
     cookie: {
         httpOnly: true,
-        secure: false,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
         maxAge: 1000 * 60 * 60 * 24
     }
 }))
@@ -40,4 +43,8 @@ app.use('/api/auth', authRouter)
 app.use('/api/host', hostAuthRouter)
 app.use('/api/vans', vansRouter)
 
-app.listen(PORT, () => console.log(`listening on port ${PORT}`))
+if (!process.env.VERCEL) {
+    app.listen(PORT, () => console.log(`listening on port ${PORT}`))
+}
+
+export default app;

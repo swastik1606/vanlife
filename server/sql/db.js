@@ -10,6 +10,7 @@ const sql = postgres(connectionString)
 
 export const pool = new pg.Pool({
     connectionString,
+    max: 1,
     ssl: { rejectUnauthorized: false }
 })
 
