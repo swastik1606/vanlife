@@ -10,6 +10,7 @@ import HostLayout from './components/HostLayout'
 import Dashboard from './pages/host/Dashboard'
 import HostVans from './pages/host/Vans'
 import Reviews from './pages/host/Reviews'
+import CreateVan from './pages/host/CreateVan.jsx'
 
 function App() {
   return (
@@ -25,9 +26,10 @@ function App() {
           <Route path='host' element={<HostLayout />}>
             <Route index element={<Dashboard />} />
             <Route path='vans' element={<HostVans />} />
+            <Route path='vans/create' element={<CreateVan />} />
             <Route path='reviews' element={<Reviews />} />
           </Route>
-          
+
         </Route>
       </Routes>
     </BrowserRouter>

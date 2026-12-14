@@ -1,0 +1,63 @@
+import { v2 as cloudinary } from 'cloudinary'
+import sql from '../sql/db.js'
+
+export async function createVan(req, res) {
+    let { name, type, price, description, visibility } = req.body
+    name = name.trim()
+
+    if (!name || !type || !price || !description || !visibility) {
+        return res.status(400).json({ error: "Please fill all required fields" })
+    }
+    console.log(name, type, price, description, visibility)
+
+    try {
+        if (!req.session.userId) {
+            return res.status(401).json({ error: "You need to be logged in to create a van!" })
+        }
+
+        const host = await sql`select * from hosts where user_id=${req.session.userId}`
+        if (!host) {
+            return res.status(401).json({ error: "You need to be a host to create a van!" })
+        }
+
+        let imageUrl
+        let imagePublicUrl
+
+        try {
+            const file = req.file
+            if (!file) {
+                return res.status(400).json({ error: "Image is required!" })
+            }
+
+            const dataURI = `data:${file.mimetype};base64,${file.buffer.toString('base64')}`
+            const result = await cloudinary.uploader.upload(dataURI)
+            imageUrl = result.secure_url
+            imagePublicUrl = result.secure_url
+
+            console.log(imageUrl)
+
+        } catch (err) {
+            console.log(err)
+            return res.status(400).json({ error: "There was an error while uploading your image to our servers!" })
+        }
+
+        await sql`insert into vans(name, type, price, description, visibility, image_url, image_public_url, host_id)
+        values(${name}, ${type}, ${price}, ${description}, ${visibility}, ${imageUrl}, ${imagePublicUrl}, ${host[0].host_id})
+        `
+        return res.status(200).json({ message: "Your van has been listed!" })
+
+    } catch (err) {
+        console.log(err)
+        return res.status(400).json({ error: "There was an error while creating your van!" })
+    }
+}
+
+export async function getVans(req, res) {
+    try {
+        const vans = await sql`select * from vans`
+        return res.status(200).json(vans)
+    } catch (err) {
+        console.log(err)
+        return res.status(400).json({ error: "There was an error while fetching all vans!" })
+    }
+}

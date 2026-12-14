@@ -26,11 +26,11 @@ export default function Header() {
         <header>
             <h1><Link to='/'>#VANLIFE</Link></h1>
             <nav>
-                {isLoggedIn ? <NavLink to='/host'>Host</NavLink> : null}
-                <NavLink to='/about'>About</NavLink>
-                <NavLink to='/vans'>Vans</NavLink>
+                {isLoggedIn ? <NavLink to='/host'><p>Host</p></NavLink> : null}
+                <NavLink to='/about'><p>About</p></NavLink>
+                <NavLink to='/vans'><p>Vans</p></NavLink>
                 {isLoggedIn ? null : <NavLink to='/register'><i className="fa-regular fa-circle-user"></i></NavLink>}
-                {isLoggedIn ? <button onClick={logoutUser}>Logout</button> : null}
+                {isLoggedIn ? <p id="logout-btn" onClick={logoutUser}>Logout</p> : null}
             </nav>
         </header >
     )

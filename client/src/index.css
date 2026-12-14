@@ -1,9 +1,196 @@
-*, *::after, *::before{
+*,
+*::after,
+*::before {
   box-sizing: border-box;
 }
 
-body, html{
+body,
+html {
   padding: 0;
   margin: 0;
   font-family: 'Inter', sans-serif;
+  background-color: #FFF7ED;
+}
+
+a {
+  text-decoration: none;
+  color: black;
+  cursor: pointer;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #FFF7ED;
+  padding: 1.5em 0.95em;
+}
+
+.active {
+  text-decoration: underline;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+  color: black !important;
+}
+
+header h1 {
+  font-size: 1.25rem;
+  font-weight: 900;
+  margin: 0;
+}
+
+header nav {
+  display: flex;
+  gap: 12px;
+}
+
+header nav p {
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+header nav a{
+  color: #4D4D4D;
+}
+
+header nav #logout-btn {
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.home-div {
+  background-image: url('../public/image\ 53.png');
+  background-size: cover;
+  background-repeat: repeat;
+  color: white;
+  padding: 1.5em 1.25em;
+}
+
+.home-div h3 {
+  font-size: 1.75rem;
+  margin-bottom: 20px;
+}
+
+.home-div p {
+  font-size: 0.75rem;
+  font-weight: 300;
+}
+
+.home-div button {
+  background-color: #FF8C38;
+  color: white;
+  width: 100%;
+  display: block;
+  cursor: pointer;
+  border: none;
+  padding: 1em;
+  border-radius: 5px;
+  margin: 30px 0;
+}
+
+.home-div button a {
+  color: white;
+  font-weight: 600;
+}
+
+.about-div #about-img {
+  width: 100%;
+  object-fit: contain;
+}
+
+.about-content {
+  padding: 0 1.5em;
+}
+
+.about-content h1 {
+  font-size: 1.5rem;
+  margin: 30px 0;
+}
+
+.about-content p {
+  font-size: 0.85rem;
+}
+
+.van-modal {
+  background-color: #FFCC8D;
+  padding: 1.5em 1em;
+  margin: 45px 0;
+}
+
+.van-modal h3{
+  margin-top: 0;
+}
+
+.van-modal button {
+  background-color: #161616;
+  padding: 0.8em 1.4em;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.van-modal button a {
+  color: white;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.host-nav{
+  display: flex;
+  gap: 20px;
+  padding-left: 1em;
+  margin-top: 35px;
+}
+
+.host-nav a{
+  color: #4D4D4D;
+}
+
+.host-dash #greeting{
+  padding-left: 0.75em;
+  margin-top: 55px;
+  margin-bottom: 30px;
+}
+
+.host-dash .review-div{
+  display: flex;
+  align-items: center;
+  background-color: #FFDDB2;
+  justify-content: space-between;
+  padding: 1em;
+}
+
+.host-dash .review-div p{
+  font-size: 0.75rem;
+}
+
+.host-dash .review-div .left-div{
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.host-dash .review-div .fa-star{
+  color: #FF8C38;
+  margin-right: -2px;
+}
+
+.host-dash .vans-div .top-div{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1em;
+  margin-top: 30px;
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background-color: #252525;
+  color: #AAAAAA;
+  font-weight: 400;
+  text-align: center;
+  font-size: 0.8rem;
+  padding: 1.8em;
 }

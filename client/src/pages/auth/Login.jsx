@@ -36,8 +36,8 @@ export default function Login() {
         <div className="login-div">
             <h2>Sign in to your account!</h2>
             <form action={loginUser} id="login-form">
-                <input type="text" id="email" name="email" placeholder="Email" />
-                <input type="password" id="password" name="password" placeholder="Password" />
+                <input type="text" id="email" name="email" placeholder="Email" required/>
+                <input type="password" id="password" name="password" placeholder="Password" required/>
                 <button type="submit" id="submit-btn">Sign in</button>
             </form>
             <p>{errorMsg}</p>

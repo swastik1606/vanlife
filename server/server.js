@@ -1,11 +1,13 @@
-import epxress from 'express'
 import dotenv from 'dotenv'
+import epxress from 'express'
 import session from 'express-session'
 import cors from 'cors'
 import connectPgSimple from 'connect-pg-simple'
+import { v2 as cloudinary } from 'cloudinary'
 import { pool } from './sql/db.js'
 import { authRouter } from './routes/authRouter.js'
 import { hostAuthRouter } from './routes/hostAuthRouter.js'
+import { vansRouter } from './routes/vansRouter.js'
 
 dotenv.config()
 
@@ -27,8 +29,15 @@ app.use(session({
         maxAge: 1000 * 60 * 60 * 24
     }
 }))
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+    secure: true
+});
 
 app.use('/api/auth', authRouter)
 app.use('/api/host', hostAuthRouter)
+app.use('/api/vans', vansRouter)
 
 app.listen(PORT, () => console.log(`listening on port ${PORT}`))
