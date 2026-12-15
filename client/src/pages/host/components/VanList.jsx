@@ -10,7 +10,7 @@ export default function VanList(props) {
             const data = await res.json()
             console.log(data)
             if (props.max) {
-                setVans(data.slice(0, 3))
+                setVans(data.slice(0, props.max))
             } else {
                 setVans(data)
             }

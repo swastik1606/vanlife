@@ -15,7 +15,7 @@ export async function createVan(req, res) {
         }
 
         const host = await sql`select * from hosts where user_id=${req.session.userId}`
-        if (host.length===0) {
+        if (host.length === 0) {
             return res.status(401).json({ error: "You need to be a host to create a van!" })
         }
 
@@ -28,8 +28,8 @@ export async function createVan(req, res) {
                 return res.status(400).json({ error: "Image is required!" })
             }
 
-            if(file.size>4*1024*1024){
-                return res.status(400).json({error: "Image cannot be over 4MB!"})
+            if (file.size > 4 * 1024 * 1024) {
+                return res.status(400).json({ error: "Image cannot be over 4MB!" })
             }
 
             const dataURI = `data:${file.mimetype};base64,${file.buffer.toString('base64')}`
@@ -75,8 +75,14 @@ export async function getHostVans(req, res) {
 }
 
 export async function getVans(req, res) {
+    const { type } = req.query
     try {
-        const vans = await sql`select * from vans where visibility='public'`
+        let vans
+        if (type) {
+            vans = await sql`select * from vans where visibility='public' and type=${type}`
+        } else {
+            vans = await sql`select * from vans where visibility='public'`
+        }
         return res.status(200).json(vans)
     } catch (err) {
         console.log(err)

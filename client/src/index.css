@@ -24,7 +24,8 @@ a {
   cursor: pointer;
 }
 
-input::placeholder, textarea{
+input::placeholder,
+textarea {
   font-family: inherit;
 }
 
@@ -402,12 +403,13 @@ header nav #logout-btn {
 
 /* create van form */
 
-#create-van-form{
+#create-van-form {
   gap: 10px;
   margin-top: 15px !important;
 }
 
 #create-van-form {
+
   #name,
   #price,
   #type,
@@ -421,45 +423,45 @@ header nav #logout-btn {
   }
 }
 
-#create-van-form .price-type-div{
+#create-van-form .price-type-div {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-#create-van-form .price-type-div span{
+#create-van-form .price-type-div span {
   font-size: 0.8rem;
 }
 
-#create-van-form .price-type-div input{
+#create-van-form .price-type-div input {
   width: 60px;
   margin-left: 3px;
   margin-right: 3px;
 }
 
-#create-van-form #type{
+#create-van-form #type {
   width: 60%;
 }
 
-#create-van-form #description{
+#create-van-form #description {
   resize: none;
   height: 80px;
 }
 
-#create-van-form .file-upload-div{
+#create-van-form .file-upload-div {
   background-color: white;
 }
 
-#create-van-form .file-upload-div input{
+#create-van-form .file-upload-div input {
   display: none;
 }
 
-#create-van-form .file-upload-div span{
+#create-van-form .file-upload-div span {
   font-size: 0.8rem;
   margin-left: 7px;
 }
 
-#create-van-form #submit-btn{
+#create-van-form #submit-btn {
   background-color: #FF8C38;
   color: white;
   border: none;
@@ -468,6 +470,106 @@ header nav #logout-btn {
   padding: 1em;
   border-radius: 6px;
   margin-top: 20px;
+}
+
+/* public vans page */
+
+.vans-public-page #title{
+  padding-left: 0.8em;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 30px;
+}
+
+.vans-public-page .filters-div {
+  display: flex;
+  gap: 20px;
+  margin-left: 1em;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.vans-public-page .filters-div a {
+  color: #4D4D4D;
+}
+
+.vans-public-page .filters-div button {
+  background-color: #FFEAD0;
+  padding: 0.5em 0.75em;
+  border-radius: 3px;
+  border: none;
+  align-self: center;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.simple-filter:focus{
+  background-color: #FF8C38;
+}
+
+.vans-public-page .filters-div p {
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  margin: 0;
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+.vans-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1em;
+}
+
+.vans-cards .van-card {
+  width: 45%;
+  margin-top: 20px;
+}
+
+.vans-cards .van-card .van-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 5px;
+}
+
+.vans-cards .van-card .van-info {
+
+  h3,
+  p {
+    margin: 0;
+  }
+}
+
+.vans-cards .van-card .van-info p {
+  font-size: 0.85rem;
+}
+
+.vans-cards .van-card .van-info p span {
+  font-size: 0.65rem;
+}
+
+.vans-cards .van-card .van-info h3 {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.vans-cards .van-card .van-info #type {
+  background-color: #115E59;
+  color: #FFEAD0;
+  padding: 0.5em 0.75em;
+  border-radius: 6px;
+  text-transform: capitalize;
+  font-size: 0.75rem;
+}
+
+.vans-cards .van-card img {
+  width: 100%;
+  border-radius: 5px;
 }
 
 footer {
