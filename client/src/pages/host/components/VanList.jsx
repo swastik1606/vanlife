@@ -31,7 +31,7 @@ export default function VanList(props) {
                 </div>
                 <div className="right-div">
                     <p>Edit</p>
-                    <p>View</p>
+                    <Link to={`/vans/${van.van_id}`}><p>View</p></Link>
                 </div>
             </div>
         )

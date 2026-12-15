@@ -3,6 +3,7 @@ import React from "react"
 
 export default function VanDetails() {
     const [van, setVan] = React.useState([])
+    const [isHost, setIsHost] = React.useState(false)
     const { id } = useParams()
     console.log(id)
 
@@ -13,6 +14,14 @@ export default function VanDetails() {
             setVan(data[0])
         }
 
+        const fetchHost = async () => {
+            const res = await fetch(`/api/host/me`)
+            const data = await res.json()
+            console.log('host data:', data)
+            setIsHost(data.user_id ? true : false)
+        }
+
+        fetchHost()
         fetchVan()
     }, [])
 
@@ -29,7 +38,7 @@ export default function VanDetails() {
                 <h3 id="van-name">{van.name}</h3>
                 <p id="price">$<b>{van.price}</b>/day</p>
                 <p>{van.description}</p>
-                <button>Rent this van</button>
+                {isHost ? <button>Edit Van</button> : <button>Rent this van</button>}
             </div>
         </div>
     )

@@ -35,7 +35,7 @@ export async function getHost(req, res) {
             return res.status(400).json({ error: "You need to register as a host first!" })
         }
 
-        return res.status(200).json({ name: host[0].name, host_id: host[0].host_id })
+        return res.status(200).json({ name: host[0].name, host_id: host[0].host_id, user_id:host[0].user_id })
 
     } catch (err) {
         console.log(err)

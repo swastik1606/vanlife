@@ -383,6 +383,10 @@ header nav #logout-btn {
   border-radius: 6px 6px 0 0;
 }
 
+.reg-div #reg-form input:nth-of-type(2){
+  border-top: none;
+}
+
 .login-div #login-form input:last-of-type,
 .reg-div #reg-form input:last-of-type {
   border-radius: 0 0 6px 6px;

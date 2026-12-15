@@ -5,7 +5,6 @@ export default function Vans(props) {
     const [vans, setVans] = React.useState([])
     const [searchParams, setSearchParams] = useSearchParams()
     const typeFilter = searchParams.get('type')
-    console.log(typeFilter)
 
     React.useState(() => {
         const fetchVans = async () => {
