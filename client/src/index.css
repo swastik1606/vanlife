@@ -558,7 +558,7 @@ header nav #logout-btn {
   margin-bottom: 10px;
 }
 
-.vans-cards .van-card .van-info #type {
+.vans-cards .van-card .van-info #type, .van-details-page #type {
   background-color: #115E59;
   color: #FFEAD0;
   padding: 0.5em 0.75em;
@@ -570,6 +570,61 @@ header nav #logout-btn {
 .vans-cards .van-card img {
   width: 100%;
   border-radius: 5px;
+}
+
+/* van details page */
+
+.van-details-page{
+  padding: 0 1em;
+}
+
+.van-details-page #back-to-vans{
+  text-decoration: underline;
+  color: #201F1D;
+}
+
+.van-details-page #back-to-vans p{
+  display: inline;
+  font-size: 0.75rem;
+}
+
+.van-details-page #back-to-vans i{
+  color: #858585;
+  font-size: 0.6rem;
+}
+
+.van-details-page img{
+  width: 100%;
+  margin-top: 25px;
+  border-radius: 6px;
+}
+
+.van-details-page .van-info{
+  margin-top: 30px;
+}
+
+.van-details-page #price p{
+  display: inline;
+}
+
+.van-details-page #type{
+  font-size: 0.85rem;
+}
+
+.van-details-page #van-name{
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.van-details-page button{
+  background-color: #FF8C38;
+  color: white;
+  width: 100%;
+  padding: 1em 0;
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+  border-radius: 4px;
 }
 
 footer {

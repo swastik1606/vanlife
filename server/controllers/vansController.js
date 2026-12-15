@@ -89,3 +89,15 @@ export async function getVans(req, res) {
         return res.status(400).json({ error: "There was an error while fetching all vans!" })
     }
 }
+
+export async function getSingleVan(req, res) {
+    const { id } = req.params
+
+    try {
+        const van = await sql`select * from vans where van_id=${id}`
+        return res.status(200).json(van)
+    } catch (err) {
+        console.log(err)
+        return res.status(400).json({ error: `There was an error while fetching van ${id}` })
+    }
+}

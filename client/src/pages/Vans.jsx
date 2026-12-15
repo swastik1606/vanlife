@@ -21,7 +21,7 @@ export default function Vans(props) {
             .filter(van => typeFilter ? van.type.toLowerCase() == typeFilter.toLowerCase() : van)
             .map((van) => {
                 return (
-                    <div key={van.van_id} className="van-card">
+                    <div onClick={()=>window.location.href=`/vans/${van.van_id}`} key={van.van_id} className="van-card">
                         <img src={van.image_url} />
                         <div className="van-info">
                             <div className="left-div">
