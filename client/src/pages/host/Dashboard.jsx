@@ -1,11 +1,12 @@
 import React from "react"
-import { Link } from "react-router-dom"
+import { Link, useOutletContext } from "react-router-dom"
 import VanList from "./components/VanList.jsx"
 
 export default function Dashboard() {
     const [isHost, setIsHost] = React.useState(false)
-    const [user, setUser] = React.useState('')
+    const { user } = useOutletContext()
     const [errorTxt, setErrorTxt] = React.useState('')
+    console.log(user)
 
     React.useEffect(() => {
         const getHost = async () => {
@@ -19,14 +20,7 @@ export default function Dashboard() {
             setIsHost(true)
         }
 
-        const getUser = async () => {
-            const res = await fetch('/api/auth/me')
-            const data = await res.json()
-            setUser(data)
-        }
-
         getHost()
-        getUser()
     }, [])
 
     async function registerHost() {
@@ -46,7 +40,7 @@ export default function Dashboard() {
         <>
             {isHost ?
                 <div className="host-dash">
-                    <h2 id="greeting">Welcome {user.name}!</h2>
+                    <h2 id="greeting">Welcome {user?.name || "Host"}!</h2>
                     <div className="review-div">
                         <div className="left-div">
                             <h3>Review Score </h3>

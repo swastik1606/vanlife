@@ -10,6 +10,7 @@ html {
   margin: 0;
   font-family: 'Inter', sans-serif;
   background-color: #FFF7ED;
+  position: relative;
 }
 
 #root {
@@ -641,4 +642,5 @@ footer {
   text-align: center;
   font-size: 0.8rem;
   padding: 1.8em;
+  margin-top: 15px;
 }
