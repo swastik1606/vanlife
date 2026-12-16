@@ -66,8 +66,8 @@ export default function EditVan() {
                 <textarea name="description" id="description" placeholder="Enter a description" defaultValue={van.description} required></textarea>
                 <select name="visibility" id="visibility" required>
                     <option disabled value=''>Choose visibility</option>
-                    <option selected={van.type === 'public' ? true : false} defaultValue='public'>Public</option>
-                    <option selected={van.type === 'private' ? true : false} defaultValue='private'>Private</option>
+                    <option selected={van.type === 'public' ? true : false} value="public">Public</option>
+                    <option selected={van.type === 'private' ? true : false} value="private">Private</option>
                 </select>
                 <div className="file-upload-div">
                     <label htmlFor='image'><i className="fa-solid fa-arrow-up-from-bracket"></i></label>

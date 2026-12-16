@@ -15,6 +15,8 @@ export default function Vans(props) {
         fetchVans()
     }, [])
 
+    console.log('all vans:', vans)
+
     const vanEl =
         vans
             .filter(van => typeFilter ? van.type.toLowerCase() == typeFilter.toLowerCase() : van)
