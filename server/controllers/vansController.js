@@ -55,13 +55,72 @@ export async function createVan(req, res) {
     }
 }
 
+export async function editVan(req, res) {
+    let { name, type, price, description, visibility } = req.body
+    name = name.trim()
+    const { id } = req.params
+    console.log(name, type, price, description.slice(0, 10), visibility, id)
+
+    try {
+        if (!req.session.userId) {
+            return res.status(401).json({ error: "You need to be logged in to edit a van!" })
+        }
+        const host = await sql`select * from hosts where user_id=${req.session.userId}`
+        if (host.length === 0) {
+            return res.status(401).json({ error: "You need to be a host to edit your van!" })
+        }
+        const van = await sql`select * from vans where van_id=${id}`
+        if (van.host_id != host.host_id) {
+            return res.status(401).json({ error: "You cannot edit this van!" })
+        }
+
+        if (req.file) {
+            let imageUrl
+            let imagePublicUrl
+
+            try {
+                const file = req.file
+                if (!file) {
+                    return res.status(400).json({ error: "You need to upload atleast one image" })
+                }
+                if (file.size > 4 * 1024 * 1024) {
+                    return res.status(400).json({ error: "File size shouldn't exceed 4MB" })
+                }
+
+                const dataURI = `data:${file.mimetype};base64,${file.buffer.toString('base64')}`
+                const result = await cloudinary.uploader.upload(dataURI)
+                imageUrl = result.secure_url
+                imagePublicUrl = result.secure_url
+
+
+            } catch (err) {
+                console.log(err)
+                return res.status(400).json({ error: "There was an error while uploading the image to cloudinary" })
+            }
+            await sql`update vans set name=${name}, type=${type}, price=${price}, description=${description}, 
+            visibility=${visibility}, image_url=${imageUrl}, image_public_url=${imagePublicUrl} where van_id=${id}`
+
+            return res.status(200).json({ message: "Van listing updated with image!" })
+        } else {
+            await sql`update vans set name=${name}, type=${type}, price=${price}, description=${description}, 
+            visibility=${visibility} where van_id=${id}`
+
+            return res.status(200).json({ message: "Van listing updated!" })
+        }
+
+    } catch (err) {
+        console.log(err)
+        return res.status(400).json({ error: "There was an error while editing your van!" })
+    }
+}
+
 export async function getHostVans(req, res) {
     try {
         if (!req.session.userId) {
             return res.status(401).json({ error: "You need to be logged in to access host vans!" })
         }
         const host = await sql`select * from hosts where user_id=${req.session.userId}`
-        if (!host) {
+        if (host.length === 0) {
             return res.status(401).json({ error: "You need to be a host to inspect your vans!" })
         }
 

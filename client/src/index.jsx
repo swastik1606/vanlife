@@ -12,6 +12,7 @@ import HostVans from './pages/host/Vans'
 import Reviews from './pages/host/Reviews'
 import CreateVan from './pages/host/CreateVan.jsx'
 import VanDetails from './pages/VanDetails.jsx'
+import EditVan from './pages/host/EditVan.jsx'
 
 function App() {
   return (
@@ -29,6 +30,7 @@ function App() {
             <Route index element={<Dashboard />} />
             <Route path='vans' element={<HostVans />} />
             <Route path='vans/create' element={<CreateVan />} />
+            <Route path='vans/edit/:id' element={<EditVan />} />
             <Route path='reviews' element={<Reviews />} />
           </Route>
 

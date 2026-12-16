@@ -30,7 +30,7 @@ export default function VanList(props) {
                     </div>
                 </div>
                 <div className="right-div">
-                    <p>Edit</p>
+                    <Link to={`/host/vans/edit/${van.van_id}`}><p>Edit</p></Link>
                     <Link to={`/vans/${van.van_id}`}><p>View</p></Link>
                 </div>
             </div>

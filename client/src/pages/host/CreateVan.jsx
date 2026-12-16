@@ -2,9 +2,11 @@ import React from "react"
 
 export default function CreateVan() {
     const [errorTxt, setErrorTxt] = React.useState('')
+    const [fileName, setFileName] = React.useState('')
     const [isDisabled, setIsDisabled] = React.useState(false)
 
     async function createVan(formData) {
+        console.log(Object.fromEntries(formData))
         const res = await fetch('/api/vans/create', {
             method: "POST",
             body: formData
@@ -20,6 +22,9 @@ export default function CreateVan() {
     }
 
     function checkFileSize(e) {
+        if (e.target.files[0]) {
+            setFileName(e.target.files[0])
+        }
         if (e.target.files[0].size > 4 * 1024 * 1024) {
             setErrorTxt('Image cannot be over 4MB!')
             setIsDisabled(true)
@@ -49,6 +54,7 @@ export default function CreateVan() {
                 <div className="file-upload-div">
                     <label for='image'><i class="fa-solid fa-arrow-up-from-bracket"></i></label>
                     <label for='image'><span>Upload an image (4MB Max)</span></label>
+                    <p id="file-name">{fileName.name}</p>
                     <input onChange={checkFileSize} accept="image/*" type="file" id="image" name="image" required></input>
                 </div>
                 <button id="submit-btn" disabled={isDisabled} type="submit">Submit</button>
