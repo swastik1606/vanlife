@@ -63,3 +63,5 @@ export default function CreateVan() {
         </div>
     )
 }
+
+// can add preview for currently uploaded img

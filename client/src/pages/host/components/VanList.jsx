@@ -8,7 +8,6 @@ export default function VanList(props) {
         const fetchVans = async () => {
             const res = await fetch('/api/vans/host/all')
             const data = await res.json()
-            console.log(data)
             if (props.max) {
                 setVans(data.slice(0, props.max))
             } else {
@@ -18,7 +17,7 @@ export default function VanList(props) {
         fetchVans()
     }, [])
 
-    const vanEl = vans.map((van) => {
+    const vanEl = vans.length > 0 ? vans.map((van) => {
         return (
             <div key={van.van_id} className="van-el">
                 <div className="left-div">
@@ -35,7 +34,7 @@ export default function VanList(props) {
                 </div>
             </div>
         )
-    })
+    }) : null
 
     return (
         <div className="van-list">
@@ -44,7 +43,7 @@ export default function VanList(props) {
                     <h2>You don't have any vans listed yet!</h2>
                     <button id="create-van-btn"><Link to='/host/vans/create'>+ Create</Link></button>
                 </div>
-            : vanEl}
+                : vanEl}
         </div>
     )
 } 

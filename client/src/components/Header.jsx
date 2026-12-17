@@ -3,9 +3,10 @@ import { NavLink, Link } from "react-router-dom"
 
 export default function Header(props) {
     const [isLoggedIn, setIsLoggedIn] = React.useState(false)
+    console.log(props.data)
 
     React.useEffect(() => {
-        props.data ? setIsLoggedIn(true) : setIsLoggedIn(false)
+        props.data.id ? setIsLoggedIn(true) : setIsLoggedIn(false)
     }, [props.data])
 
     console.log('isLoggedIn:', isLoggedIn)
@@ -14,6 +15,7 @@ export default function Header(props) {
         const res = await fetch('/api/auth/logout')
         const data = await res.json()
         setIsLoggedIn(false)
+        window.location.href='/'
     }
 
     return (

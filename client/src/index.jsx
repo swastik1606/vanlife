@@ -13,6 +13,8 @@ import Reviews from './pages/host/Reviews'
 import CreateVan from './pages/host/CreateVan.jsx'
 import VanDetails from './pages/VanDetails.jsx'
 import EditVan from './pages/host/EditVan.jsx'
+import NotFound from './pages/NotFound.jsx'
+import { HostOnlyRoute, ProtectedRoute, PublicOnlyRoute } from './components/guards.jsx'
 
 function App() {
   return (
@@ -20,20 +22,27 @@ function App() {
       <Routes>
         <Route path='/' element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path='register' element={<Register />} />
-          <Route path='login' element={<Login />} />
+          <Route element={<PublicOnlyRoute />}>
+            <Route path='register' element={<Register />} />
+            <Route path='login' element={<Login />} />
+          </Route>
+
           <Route path='vans' element={<Vans />} />
           <Route path='vans/:id' element={<VanDetails />} />
           <Route path='about' element={<About />} />
 
-          <Route path='host' element={<HostLayout />}>
-            <Route index element={<Dashboard />} />
-            <Route path='vans' element={<HostVans />} />
-            <Route path='vans/create' element={<CreateVan />} />
-            <Route path='vans/edit/:id' element={<EditVan />} />
-            <Route path='reviews' element={<Reviews />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path='host' element={<HostLayout />}>
+              <Route index element={<Dashboard />} />
+              <Route element={<HostOnlyRoute />}>
+                <Route path='vans' element={<HostVans />} />
+                <Route path='vans/create' element={<CreateVan />} />
+                <Route path='vans/edit/:id' element={<EditVan />} />
+                <Route path='reviews' element={<Reviews />} />
+              </Route>
+            </Route>
           </Route>
-
+          <Route path='*' element={<NotFound />} />
         </Route>
       </Routes>
     </BrowserRouter>

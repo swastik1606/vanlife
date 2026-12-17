@@ -4,9 +4,8 @@ import VanList from "./components/VanList.jsx"
 
 export default function Dashboard() {
     const [isHost, setIsHost] = React.useState(false)
-    const { user } = useOutletContext()
+    const { user, errorMsg } = useOutletContext()
     const [errorTxt, setErrorTxt] = React.useState('')
-    console.log(user)
 
     React.useEffect(() => {
         const getHost = async () => {
@@ -30,7 +29,7 @@ export default function Dashboard() {
             setErrorTxt(data.error)
             return res.status === 401 ? setTimeout(() => {
                 window.location.href = '/login'
-            }, 2000) : null
+            }, 1000) : null
         }
         setIsHost(true)
         console.log(data)
@@ -55,14 +54,15 @@ export default function Dashboard() {
                         </div>
                         <VanList max={3} />
                     </div>
+                    <p id="error-txt">{errorTxt || errorMsg}</p>
                 </div>
                 :
                 <div className="host-init-dash">
                     <h1>Want to list your vans?</h1>
                     <button id="become-host-btn" onClick={registerHost}>Become host</button>
+                    <p id="error-txt">{errorTxt || errorMsg}</p>
                 </div>
             }
-            <p id="error-txt">{errorTxt}</p>
         </>
 
     )

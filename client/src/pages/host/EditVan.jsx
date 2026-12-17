@@ -90,3 +90,5 @@ export default function EditVan() {
         </div>
     )
 }
+
+// can add preview for currently uploaded img

@@ -13,7 +13,10 @@ async function getUser(req, res) {
     try {
         if (req.session.userId) {
             const user = await sql`select * from users where id=${req.session.userId}`
-            return res.status(200).json({ id: user[0].id, name: user[0].name, email: user[0].email })
+            const host = await sql`select * from hosts where user_id=${user[0].id}`
+            return res.status(200).json({ id: user[0].id, name: user[0].name, email: user[0].email, isHost: host[0].host_id > 0 ? true : false })
+        } else {
+            return res.status(400).json({ error: "User is not logged in!" })
         }
     } catch (err) {
         console.log(err)
