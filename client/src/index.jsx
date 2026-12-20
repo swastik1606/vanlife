@@ -15,6 +15,7 @@ import VanDetails from './pages/VanDetails.jsx'
 import EditVan from './pages/host/EditVan.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { HostOnlyRoute, ProtectedRoute, PublicOnlyRoute } from './components/guards.jsx'
+import MyVans from './pages/MyVans.jsx'
 
 function App() {
   return (
@@ -32,6 +33,7 @@ function App() {
           <Route path='about' element={<About />} />
 
           <Route element={<ProtectedRoute />}>
+            <Route path='my-vans' element={<MyVans />} />
             <Route path='host' element={<HostLayout />}>
               <Route index element={<Dashboard />} />
               <Route element={<HostOnlyRoute />}>

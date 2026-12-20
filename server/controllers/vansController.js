@@ -70,6 +70,9 @@ export async function editVan(req, res) {
             return res.status(401).json({ error: "You need to be a host to edit your van!" })
         }
         const van = await sql`select * from vans where van_id=${id}`
+        if (van.length === 0) {
+            return res.status(400).json({ error: "The van you're trying to edit could not be found!" })
+        }
         if (van.host_id != host.host_id) {
             return res.status(401).json({ error: "You cannot edit this van!" })
         }
@@ -154,9 +157,47 @@ export async function getSingleVan(req, res) {
 
     try {
         const van = await sql`select * from vans where van_id=${id}`
+        if (van.length === 0) {
+            return res.status(404).json({ error: "The van you're trying to find couldn't be found!" })
+        }
         return res.status(200).json(van)
     } catch (err) {
         console.log(err)
         return res.status(400).json({ error: `There was an error while fetching van ${id}` })
+    }
+}
+
+export async function rentVan(req, res) {
+    const { id } = req.params
+    const date = new Date().toISOString().slice(0, 10)
+
+    try {
+        if (!req.session.userId) {
+            return res.status(401).json({ error: "You need to be logged in to rent vans!" })
+        }
+        const van = await sql`select * from vans where van_id=${id}`
+        if (van.length === 0) {
+            return res.status(404).json({ error: "The van you're trying to rent could not be found!" })
+        }
+        if (van[0].user_id) {
+            console.log('activate')
+            return res.status(400).json({ error: "This van has already been rented, please wait for it become available before trying to rent it!" })
+        }
+        await sql`update vans set user_id=${req.session.userId}, rent_date=${date} where van_id=${id}`
+        return res.status(200).json({ message: "Van rented!" })
+    } catch (err) {
+        console.log(err)
+        return res.status(400).json({ error: "There was an error while renting this van!" })
+    }
+}
+
+export async function getRentedVans(req, res) {
+    try {
+        if(!req.session.userId){
+            return res.status(401).json({error: "You need to be logged in to view rented vans!"})
+        }
+    } catch (err) {
+        console.log(err)
+        return res.status(400).json({error: "There was an error while getting all rented vans!"})
     }
 }

@@ -1,6 +1,6 @@
 import express from 'express'
 import multer from 'multer'
-import { createVan, getVans, getHostVans, getSingleVan, editVan } from '../controllers/vansController.js'
+import { createVan, getVans, getHostVans, getSingleVan, editVan, rentVan, getRentedVans } from '../controllers/vansController.js'
 
 export const vansRouter = express.Router()
 const upload = multer({
@@ -14,4 +14,6 @@ vansRouter.get('/host/all', getHostVans)
 
 // user routes
 vansRouter.get('/all', getVans)
+vansRouter.get('/rent/all', getRentedVans)
+vansRouter.get('/rent/:id', rentVan)
 vansRouter.get('/:id', getSingleVan)

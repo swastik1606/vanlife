@@ -15,7 +15,7 @@ export default function Header(props) {
         const res = await fetch('/api/auth/logout')
         const data = await res.json()
         setIsLoggedIn(false)
-        window.location.href='/'
+        window.location.href = '/'
     }
 
     return (
@@ -26,6 +26,7 @@ export default function Header(props) {
                 <NavLink to='/about'><p>About</p></NavLink>
                 <NavLink to='/vans'><p>Vans</p></NavLink>
                 {isLoggedIn ? null : <NavLink to='/register'><i className="fa-regular fa-circle-user"></i></NavLink>}
+                {isLoggedIn ? <NavLink to='/my-vans'><p>My Vans</p></NavLink> : null}
                 {isLoggedIn ? <p id="logout-btn" onClick={logoutUser}>Logout</p> : null}
             </nav>
         </header >
