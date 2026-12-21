@@ -1,5 +1,6 @@
 import { v2 as cloudinary } from 'cloudinary'
 import sql from '../sql/db.js'
+import { stripe } from '../server.js'
 
 export async function createVan(req, res) {
     let { name, type, price, description, visibility } = req.body
@@ -202,4 +203,59 @@ export async function getRentedVans(req, res) {
         console.log(err)
         return res.status(400).json({ error: "There was an error while getting all rented vans!" })
     }
+}
+
+export async function payVanRent(req, res) {
+    const { amount, name, id } = req.body
+
+    if (!req.session.userId) {
+        return res.status(401).json({ error: "You need to be logged in to pay van rent!" })
+    }
+
+    try {
+        const session = await stripe.checkout.sessions.create({
+            mode: "payment",
+            line_items: [{
+                price_data: {
+                    currency: "usd",
+                    product_data: { name: name },
+                    unit_amount: amount * 100,
+                },
+                quantity: 1,
+            }],
+            success_url: `${process.env.CLIENT_URL}/success?session_id={CHECKOUT_SESSION_ID}&van_id=${id}`,
+            cancel_url: `${process.env.CLIENT_URL}/cancel`,
+        })
+        res.status(200).json({ url: session.url })
+    } catch (err) {
+        console.log(err)
+        return res.status(400).json({ error: "There was an error while making payment!" })
+    }
+}
+
+export async function releaseVan(req, res) {
+    const { id, sessionId } = req.params
+
+    try {
+        const session = await stripe.checkout.sessions.retrieve(sessionId)
+
+        if (session.payment_status === 'paid') {
+            try {
+                const van = await sql`select * from vans where van_id=${id} and user_id=${req.session.userId}`
+                if (!van) {
+                    return res.status(400).json({ error: "You cannot pay rent for this van!" })
+                }
+                await sql`update vans set user_id=NULL, rent_date=NULL where van_id=${id} and user_id=${req.session.userId}`
+                return res.status(200).json({ message: "Van released!" })
+            } catch (err) {
+                console.log(err)
+                return res.status(400).json({ error: "There was an error while releasing your van!" })
+            }
+        }
+
+    } catch (err) {
+        console.log(err)
+        return res.status(400).json({ error: "There was an error while fetching session!" })
+    }
+
 }

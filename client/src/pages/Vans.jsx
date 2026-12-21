@@ -22,7 +22,7 @@ export default function Vans(props) {
             .filter(van => typeFilter ? van.type.toLowerCase() == typeFilter.toLowerCase() : van)
             .map((van) => {
                 return (
-                    <div onClick={()=>window.location.href=`/vans/${van.van_id}`} key={van.van_id} className="van-card">
+                    <div onClick={() => window.location.href = `/vans/${van.van_id}`} key={van.van_id} className={`van-card ${van.user_id ? "sold-out" : ""}`}>
                         <img src={van.image_url} />
                         <div className="van-info">
                             <div className="left-div">
@@ -50,8 +50,8 @@ export default function Vans(props) {
             </div>
             <div className="vans-cards">
                 {vans.filter(van => typeFilter ? van.type.toLowerCase() == typeFilter.toLowerCase() : van).length === 0 ?
-                    <h3>There are no current listings for {typeFilter!=null ? typeFilter : ""} vans!</h3>
-                : vanEl}
+                    <h3>There are no current listings for {typeFilter != null ? typeFilter : ""} vans!</h3>
+                    : vanEl}
             </div>
         </div>
     )

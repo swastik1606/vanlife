@@ -511,7 +511,7 @@ header nav #logout-btn {
   gap: 20px;
   margin-left: 1em;
   align-items: center;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 .vans-public-page .filters-div a {
@@ -551,7 +551,7 @@ header nav #logout-btn {
 
 .vans-cards .van-card {
   width: 45%;
-  margin-top: 20px;
+  margin-top: 30px;
 }
 
 .vans-cards .van-card .van-info {
@@ -597,6 +597,25 @@ header nav #logout-btn {
 .vans-cards .van-card img {
   width: 100%;
   border-radius: 5px;
+}
+
+.vans-cards .sold-out {
+  opacity: 50%;
+  position: relative;
+}
+
+.vans-cards .sold-out::after {
+  content: "SOLD OUT";
+  font-family: inherit;
+  font-weight: bold;
+  opacity: 100%;
+  background-color: red;
+  color: white;
+  padding: 0.5em 0.7em;
+  font-size: 0.75rem;
+  position: absolute;
+  top: 0;
+  border-radius: 5px 0 0 0;
 }
 
 /* van details page */
@@ -659,6 +678,12 @@ header nav #logout-btn {
   font-weight: 600;
 }
 
+.van-details-page .sold-out {
+  background-color: #d4a07a;
+  cursor: not-allowed;
+  color: rgb(191, 191, 191);
+}
+
 /* not found page */
 
 .not-found-page {
@@ -690,7 +715,7 @@ header nav #logout-btn {
 
 /* rented vans el */
 
-.rented-vans-page h3{
+.rented-vans-page h3 {
   margin-left: 1em;
   font-size: 1.5rem;
 }
@@ -702,7 +727,7 @@ header nav #logout-btn {
   gap: 20px;
 }
 
-.rented-van-el{
+.rented-van-el {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -711,49 +736,159 @@ header nav #logout-btn {
   gap: 15px;
 }
 
-.rented-van-el h3{
+.rented-van-el h3 {
   font-size: 1.15rem;
 }
 
-.rented-van-el span{
+.rented-van-el span {
   font-size: 0.65rem;
 }
 
-.rented-van-el .right-div .van-info{
+.rented-van-el .right-div .van-info {
   display: flex;
   gap: 8px;
   align-items: center;
 }
 
-.rented-van-el .right-div #van-price{
+.rented-van-el .right-div #van-price {
   font-size: 0.75rem;
 }
 
-.rented-van-el .right-div h3{
+.rented-van-el .right-div h3 {
   margin: 0;
 }
 
-.rented-van-el .right-div .rent-info{
+.rented-van-el .right-div .rent-info {
   display: flex;
   gap: 5px;
 }
 
-.rented-van-el .right-div .rent-info div{
+.rented-van-el .right-div .rent-info div {
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
 
-.rented-van-el .right-div .rent-info div{
-  h3,p{
+.rented-van-el .right-div .rent-info div {
+
+  h3,
+  p {
     margin: 0;
     font-size: 0.8rem;
   }
 }
 
-.rented-van-el img{
+.rented-van-el img {
   width: 45%;
   border-radius: 4px;
+}
+
+.rent-prompt button {
+  background-color: black;
+  border: none;
+  padding: 0.75em 1.25em;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.rent-prompt button a {
+  color: white;
+  font-weight: 600;
+}
+
+/* van-action-page */
+
+.van-action-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #FFF7ED;
+  position: fixed;
+  height: 100vh;
+  padding-bottom: 60px;
+}
+
+.van-action-page i {
+  font-size: 2rem;
+  margin-bottom: 25px;
+}
+
+.van-action-page img {
+  width: 75%;
+  border-radius: 8px;
+}
+
+.van-action-page #name {
+  font-size: 2rem;
+  margin: 15px 0;
+}
+
+.van-action-page div {
+  display: flex;
+  gap: 10px;
+}
+
+.van-action-page button {
+  border: none;
+  padding: 0.8em 1.75em;
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 10px;
+}
+
+.van-action-page button a {
+  color: inherit;
+}
+
+.van-action-page button:first-of-type {
+  background-color: black;
+  color: white;
+}
+
+.van-action-page button:nth-of-type(2) {
+  background-color: #115E59;
+  color: white;
+}
+
+.van-action-page .rent-info {
+  display: flex;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.van-action-page .rent-info div {
+  display: flex;
+  flex-direction: column;
+}
+
+.van-action-page .rent-info div {
+
+  h3,
+  p {
+    margin: 0;
+    font-size: 1rem;
+  }
+}
+
+/* success & cancel pages */
+
+.success-page,
+.cancel-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  flex-grow: 1;
+  margin-bottom: 100px;
+}
+
+.success-page,
+.cancel-page {
+  i {
+    font-size: 2.5rem;
+  }
 }
 
 footer {

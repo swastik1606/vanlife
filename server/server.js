@@ -3,6 +3,7 @@ import express from 'express'
 import session from 'express-session'
 import cors from 'cors'
 import connectPgSimple from 'connect-pg-simple'
+import Stripe from 'stripe'
 import { v2 as cloudinary } from 'cloudinary'
 import { pool } from './sql/db.js'
 import { authRouter } from './routes/authRouter.js'
@@ -15,6 +16,7 @@ const app = express()
 const PORT = 8000
 const secret = process.env.SESSION_SECRET
 const PgSession = connectPgSimple(session)
+export const stripe = new Stripe(process.env.STRIPE_SECERT_KEY)
 
 app.set('trust proxy', 1)
 

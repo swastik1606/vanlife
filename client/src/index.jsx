@@ -14,8 +14,10 @@ import CreateVan from './pages/host/CreateVan.jsx'
 import VanDetails from './pages/VanDetails.jsx'
 import EditVan from './pages/host/EditVan.jsx'
 import NotFound from './pages/NotFound.jsx'
+import RentedVans from './pages/RentedVans.jsx'
+import Success from './pages/payment/Success.jsx'
+import Cancel from './pages/payment/Cancel.jsx'
 import { HostOnlyRoute, ProtectedRoute, PublicOnlyRoute } from './components/guards.jsx'
-import MyVans from './pages/MyVans.jsx'
 
 function App() {
   return (
@@ -33,7 +35,7 @@ function App() {
           <Route path='about' element={<About />} />
 
           <Route element={<ProtectedRoute />}>
-            <Route path='my-vans' element={<MyVans />} />
+            <Route path='my-vans' element={<RentedVans />} />
             <Route path='host' element={<HostLayout />}>
               <Route index element={<Dashboard />} />
               <Route element={<HostOnlyRoute />}>
@@ -43,6 +45,8 @@ function App() {
                 <Route path='reviews' element={<Reviews />} />
               </Route>
             </Route>
+            <Route path='/success' element={<Success />} />
+            <Route path='/cancel' element={<Cancel />} />
           </Route>
           <Route path='*' element={<NotFound />} />
         </Route>

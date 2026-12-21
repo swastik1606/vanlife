@@ -3,8 +3,6 @@ import React from "react"
 
 export default function VanDetails() {
     const [van, setVan] = React.useState([])
-    // const [isRented, setIsRented] = React.useState(van.user_id ? true : 'yo')
-    // console.log(isRented)
     const [errorMsg, setErrorMsg] = React.useState('')
     const [host, setHost] = React.useState(false)
     const { id } = useParams()
@@ -46,11 +44,10 @@ export default function VanDetails() {
 
     const btnEl = van.user_id ?
         van.user_id === user.id ? <button>View Van</button> :
-            <button>Sold Out</button>
+            <button className="sold-out">Sold Out</button>
         : host.host_id === van.host_id ?
             <button><Link to={`/host/vans/edit/${van.van_id}`}>Edit Van</Link></button>
             : <button onClick={rentVan}>Rent this van</button>
-
 
 
     return (
@@ -70,5 +67,6 @@ export default function VanDetails() {
             </div>
             <p>{errorMsg}</p>
         </div>
+
     )
 }
