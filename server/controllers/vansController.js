@@ -193,11 +193,13 @@ export async function rentVan(req, res) {
 
 export async function getRentedVans(req, res) {
     try {
-        if(!req.session.userId){
-            return res.status(401).json({error: "You need to be logged in to view rented vans!"})
+        if (!req.session.userId) {
+            return res.status(401).json({ error: "You need to be logged in to view rented vans!" })
         }
+        const vans = await sql`select * from vans where user_id=${req.session.userId}`
+        return res.status(200).json(vans)
     } catch (err) {
         console.log(err)
-        return res.status(400).json({error: "There was an error while getting all rented vans!"})
+        return res.status(400).json({ error: "There was an error while getting all rented vans!" })
     }
 }

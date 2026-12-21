@@ -584,7 +584,8 @@ header nav #logout-btn {
 }
 
 .vans-cards .van-card .van-info #type,
-.van-details-page #type {
+.van-details-page #type,
+.rented-van-el #type {
   background-color: #115E59;
   color: #FFEAD0;
   padding: 0.5em 0.75em;
@@ -685,6 +686,74 @@ header nav #logout-btn {
 .not-found-page button a {
   color: white;
   font-weight: 600;
+}
+
+/* rented vans el */
+
+.rented-vans-page h3{
+  margin-left: 1em;
+  font-size: 1.5rem;
+}
+
+.rented-vans-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0 1em;
+  gap: 20px;
+}
+
+.rented-van-el{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  padding: 1em;
+  gap: 15px;
+}
+
+.rented-van-el h3{
+  font-size: 1.15rem;
+}
+
+.rented-van-el span{
+  font-size: 0.65rem;
+}
+
+.rented-van-el .right-div .van-info{
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.rented-van-el .right-div #van-price{
+  font-size: 0.75rem;
+}
+
+.rented-van-el .right-div h3{
+  margin: 0;
+}
+
+.rented-van-el .right-div .rent-info{
+  display: flex;
+  gap: 5px;
+}
+
+.rented-van-el .right-div .rent-info div{
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rented-van-el .right-div .rent-info div{
+  h3,p{
+    margin: 0;
+    font-size: 0.8rem;
+  }
+}
+
+.rented-van-el img{
+  width: 45%;
+  border-radius: 4px;
 }
 
 footer {
