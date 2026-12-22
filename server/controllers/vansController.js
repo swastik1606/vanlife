@@ -118,6 +118,38 @@ export async function editVan(req, res) {
     }
 }
 
+export async function delistVan(req, res) {
+    const { id } = req.params
+
+    try {
+        if (!req.session.userId) {
+            return res.status(401).json({ error: "You need to be logged in to delist vans!" })
+        }
+
+        const host = await sql`select * from hosts where user_id=${req.session.userId}`
+        if (host.length === 0) {
+            return res.status(401).json({ error: "You need to be a host first!" })
+        }
+
+        const van = await sql`select * from vans where van_id=${id} and host_id=${host[0].host_id}`
+        if (van.length === 0) {
+            return res.status(401).json({ error: "Couldn't find the van you want to delist!" })
+        }
+
+        const isRented = await sql`select user_id from vans where van_id=${van[0].van_id}`
+        if (isRented[0].user_id) {
+            return res.status(401).json({ error: "This van is currently rented, you need to contact the client before delisting!" })
+        }
+
+        await sql`delete from vans where van_id=${id} and host_id=${host[0].host_id}`
+        return res.status(200).json({ message: "Van deleted!" })
+
+    } catch (err) {
+        console.log(err)
+        return res.status(400).json({ error: "There was an error while delisting your van!" })
+    }
+}
+
 export async function getHostVans(req, res) {
     try {
         if (!req.session.userId) {
@@ -183,6 +215,10 @@ export async function rentVan(req, res) {
         if (van[0].user_id) {
             console.log('activate')
             return res.status(400).json({ error: "This van has already been rented, please wait for it become available before trying to rent it!" })
+        }
+        const host = await sql`select * from hosts where user_id=${req.session.userId}`
+        if (host[0].host_id === van[0].host_id) {
+            return res.status(401).json({ error: "You can't rent your own van!" })
         }
         await sql`update vans set user_id=${req.session.userId}, rent_date=${date} where van_id=${id}`
         return res.status(200).json({ message: "Van rented!" })

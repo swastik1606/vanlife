@@ -10,13 +10,13 @@ html {
   margin: 0;
   font-family: 'Inter', sans-serif;
   background-color: #FFF7ED;
-  position: relative;
 }
 
 #root {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  /* position: absolute; */
 }
 
 a {
@@ -111,6 +111,10 @@ header nav #logout-btn {
 
 /* about-page */
 
+.about-div{
+  flex-grow: 1;
+}
+
 .about-div #about-img {
   width: 100%;
   object-fit: contain;
@@ -167,13 +171,17 @@ header nav #logout-btn {
   color: #4D4D4D;
 }
 
+/* host-dashboard */
+
+.host-dash{
+  flex-grow: 1;
+}
+
 .host-dash #greeting {
   padding-left: 0.75em;
   margin-top: 55px;
   margin-bottom: 30px;
 }
-
-/* host-dashboard */
 
 .host-dash .review-div {
   display: flex;
@@ -247,6 +255,7 @@ header nav #logout-btn {
   background-color: white;
   align-items: center;
   border-radius: 8px;
+  position: relative;
 }
 
 .van-el .left-div {
@@ -268,13 +277,15 @@ header nav #logout-btn {
 }
 
 .van-el .left-div .inner-div h3 {
-  display: inline;
+  display: block;
   font-size: 1rem;
+  margin-bottom: 5px;
 }
 
 .van-el .left-div .inner-div #van-price {
   margin-top: 5px;
   color: #4D4D4D;
+  display: inline;
 }
 
 .van-el .left-div .inner-div #visibility {
@@ -318,6 +329,10 @@ header nav #logout-btn {
   padding: 0 1.1em;
 }
 
+.vans-page{
+  flex-grow: 1;
+}
+
 #create-van-btn {
   align-self: center;
   background-color: #161616;
@@ -347,6 +362,17 @@ header nav #logout-btn {
 .van-list-reminder h2 {
   margin-top: 0;
   font-size: 1.45rem;
+}
+
+.van-list .van-el #remove-van-btn {
+  position: absolute;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  top: 5px;
+  font-size: 0.75rem;
+  right: 0;
+  color: red;
 }
 
 /* login and reg page */
@@ -499,6 +525,10 @@ header nav #logout-btn {
 
 /* public vans page */
 
+.vans-public-page{
+  flex-grow: 1;
+}
+
 .vans-public-page #title {
   padding-left: 0.8em;
   font-size: 1.5rem;
@@ -622,6 +652,7 @@ header nav #logout-btn {
 
 .van-details-page {
   padding: 0 1em;
+  flex-grow: 1;
 }
 
 .van-details-page #back-to-vans {
@@ -714,6 +745,10 @@ header nav #logout-btn {
 }
 
 /* rented vans el */
+
+.rented-vans-page{
+  flex-grow: 1;
+}
 
 .rented-vans-page h3 {
   margin-left: 1em;
@@ -892,7 +927,7 @@ header nav #logout-btn {
 }
 
 footer {
-  position: fixed;
+  position: relative;
   bottom: 0;
   width: 100%;
   background-color: #252525;

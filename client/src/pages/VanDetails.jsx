@@ -35,10 +35,11 @@ export default function VanDetails() {
         const res = await fetch(`/api/vans/rent/${van.van_id}`)
         const data = await res.json()
         console.log(data)
-        if (res.ok) {
+        if (!res.ok) {
             return setErrorMsg(data.error)
         } else {
             setErrorMsg(data.message)
+            setTimeout(()=>window.location.href='/my-vans', 1200)
         }
     }
 
