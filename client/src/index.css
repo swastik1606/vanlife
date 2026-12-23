@@ -75,11 +75,15 @@ header nav #logout-btn {
 /* home-page */
 
 .home-div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background-image: url('/image 53.png');
   background-size: cover;
   background-repeat: repeat;
   color: white;
   padding: 1.5em 1.25em;
+  flex-grow: 1;
 }
 
 .home-div h3 {
@@ -89,6 +93,7 @@ header nav #logout-btn {
 
 .home-div p {
   font-size: 0.75rem;
+  margin: 0;
   font-weight: 300;
 }
 
