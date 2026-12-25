@@ -1,10 +1,17 @@
 import React from "react"
 import dayjs from "dayjs"
-import { Link } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
+import VanEl from "../components/vans/VanEl.jsx"
+import VanActionModal from "../components/vans/VanActionModal.jsx"
+import VanReviewPopup from "../components/vans/VanReviewPopup.jsx"
 
 export default function RentedVans() {
     const [vans, setVans] = React.useState([])
+    // const [hasPaid, setHasPaid] = React.useState(false)
     const [isShown, setIsShown] = React.useState(false)
+    const location = useLocation()
+    const { hasPaid, id } = location.state || {}
+    const today = dayjs()
 
     React.useEffect(() => {
         const fetchVans = async () => {
@@ -15,81 +22,6 @@ export default function RentedVans() {
         fetchVans()
     }, [])
 
-    async function handleVanRelease(amtDue, vanName, vanId) {
-        const payRent = async () => {
-            const res = await fetch('/api/vans/rent/pay', {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    amount: amtDue,
-                    name: vanName,
-                    id: vanId
-                })
-            })
-            const data = await res.json()
-            setTimeout(() => { window.location.href = data.url }, 2000)
-        }
-        payRent()
-    }
-
-    const today = dayjs()
-
-    function TakeAction() {
-        const van = isShown
-        const dayDiff = today.diff(dayjs(van.rent_date), 'day') + 1
-        const amtDue = dayDiff * van.price
-        return (
-            <div className="van-action-page">
-                <i onClick={() => setIsShown(false)} className="fa-regular fa-circle-xmark"></i>
-                <img src={van.image_url} />
-                <h3 id="name">{van.name}</h3>
-                <div className="rent-info">
-                    <div>
-                        <h3>Days rented</h3>
-                        <p>{dayDiff} Days</p>
-                    </div>
-                    <div>
-                        <h3>Amount due</h3>
-                        <p>${amtDue}</p>
-                    </div>
-                </div>
-                <div>
-                    <button><Link to={`/vans/${van.van_id}`}>View listing</Link></button>
-                    <button onClick={() => handleVanRelease(amtDue, van.name, van.van_id)}>Pay & Release</button>
-                </div>
-            </div>
-        )
-    }
-
-    const vanEl = vans.length > 0 ? vans.map((van) => {
-        return (
-            <div key={van.van_id} className="rented-van-el" onClick={() => setIsShown(van)}>
-                <img src={van.image_url} />
-                <div className="right-div">
-                    <h3>{van.name} </h3><span>(since {van.rent_date.slice(0, 10)})</span>
-                    <div className="van-info">
-                        <p style={{ backgroundColor: van.type === 'simple' ? '#E17654' : van.type === 'rugged' ? '#115E59' : van.type === 'luxury' ? '#161616' : null }}
-                            id="type">
-                            {van.type}
-                        </p>
-                        <p id="van-price">${van.price}/day</p>
-                    </div>
-                    <div className="rent-info">
-                        <div>
-                            <h3>Days rented</h3>
-                            <p>{today.diff(dayjs(van.rent_date), 'day') + 1} Days</p>
-                        </div>
-                        <div>
-                            <h3>Amount due</h3>
-                            <p>${(today.diff(dayjs(van.rent_date), 'day') + 1) * van.price}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        )
-    }) : null
 
     return (
         <>
@@ -102,12 +34,13 @@ export default function RentedVans() {
                         </div>
                         : <>
                             <h3>Your Rented Vans</h3>
-                            {vanEl}
+                            <VanEl vans={vans} setIsShown={setIsShown} today={today} />
                         </>
                     }
                 </div>
             </div>
-            {isShown ? <TakeAction /> : null}
+            {hasPaid ? <VanReviewPopup id={id} /> : null}
+            {isShown ? <VanActionModal today={today} setIsShown={setIsShown} isShown={isShown} /> : null}
         </>
     )
 }

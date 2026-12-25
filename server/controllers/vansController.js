@@ -272,6 +272,7 @@ export async function payVanRent(req, res) {
 export async function giveVanReview(req, res) {
     const { rating, text } = req.body
     const { id } = req.params
+    console.log(rating, text, id)
 
     try {
         if (!req.session.userId) {
@@ -333,14 +334,18 @@ export async function getHostReviews(req, res) {
 
 export async function releaseVan(req, res) {
     const { id, sessionId } = req.params
+    console.log(id, sessionId)
 
     try {
         const session = await stripe.checkout.sessions.retrieve(sessionId)
 
         if (session.payment_status === 'paid') {
             try {
+                if (!id || !sessionId) {
+                    return res.status(400).json({ error: "Please ensure that you are not on the correct path!" })
+                }
                 const van = await sql`select * from vans where van_id=${id} and user_id=${req.session.userId}`
-                if (!van) {
+                if (van.length === 0) {
                     return res.status(400).json({ error: "You cannot pay rent for this van!" })
                 }
                 await sql`update vans set user_id=NULL, rent_date=NULL where van_id=${id} and user_id=${req.session.userId}`
