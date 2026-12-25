@@ -7,10 +7,12 @@ import VanReviewPopup from "../components/vans/VanReviewPopup.jsx"
 
 export default function RentedVans() {
     const [vans, setVans] = React.useState([])
-    // const [hasPaid, setHasPaid] = React.useState(false)
+    const [errorMsg, setErrorMsg] = React.useState('')
     const [isShown, setIsShown] = React.useState(false)
     const location = useLocation()
-    const { hasPaid, id } = location.state || {}
+    const { hasPaid, id, sessionId } = location.state || {}
+    console.log(hasPaid)
+    const [justPaid, setJustPaid] = React.useState(hasPaid ? true : false)
     const today = dayjs()
 
     React.useEffect(() => {
@@ -21,6 +23,23 @@ export default function RentedVans() {
         }
         fetchVans()
     }, [])
+
+    if (hasPaid) {
+        console.log(hasPaid)
+        const releaseVan = async () => {
+            const res = await fetch(`/api/vans/rent/release/${id}/${sessionId}`)
+            const data = await res.json()
+            console.log(data)
+            if (res.ok) {
+                setErrorMsg(data.message)
+                setJustPaid(false)
+            } else if (!res.ok) {
+                setErrorMsg(data.error)
+            }
+        }
+
+        releaseVan()
+    }
 
 
     return (
@@ -38,8 +57,8 @@ export default function RentedVans() {
                         </>
                     }
                 </div>
+                <p>{errorMsg}</p>
             </div>
-            {hasPaid ? <VanReviewPopup id={id} /> : null}
             {isShown ? <VanActionModal today={today} setIsShown={setIsShown} isShown={isShown} /> : null}
         </>
     )

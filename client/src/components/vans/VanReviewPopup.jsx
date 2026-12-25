@@ -1,8 +1,10 @@
 import React from "react"
+import { useNavigate } from "react-router-dom"
 import Star from "../Star.jsx"
 
-export default function VanReviewPopup({ id }) {
+export default function VanReviewPopup({ id, sessionId }) {
     const [isShown, setIsShown] = React.useState(true)
+    const navigate= useNavigate()
     const [starsClicked, setStarsClicked] = React.useState(0)
     const [errorTxt, setErrorTxt] = React.useState('')
 
@@ -13,7 +15,7 @@ export default function VanReviewPopup({ id }) {
     }
 
     async function submitReview(formData) {
-        const res = await fetch(`/api/vans/rent/review/${id}`, {
+        const res = await fetch(`/api/vans/rent/review/${id}/${sessionId}`, {
             method: "POST",
             headers: {
                 'Content-Type': 'application/json'
@@ -26,6 +28,10 @@ export default function VanReviewPopup({ id }) {
         const data = await res.json()
         if (!res.ok) {
             setErrorTxt(data.error)
+        } else if (res.ok) {
+            setTimeout(navigate("/my-vans", {
+                state: { hasPaid: true, id: id, sessionId: sessionId }
+            }), 1200)
         }
         console.log(data)
     }

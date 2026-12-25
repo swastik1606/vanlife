@@ -271,36 +271,46 @@ export async function payVanRent(req, res) {
 
 export async function giveVanReview(req, res) {
     const { rating, text } = req.body
-    const { id } = req.params
-    console.log(rating, text, id)
+    const { id, sessionId } = req.params
 
     try {
         if (!req.session.userId) {
             return res.status(401).json({ error: "You need to be logged in to review vans!" })
         }
 
-        const van = await sql`select * from vans where user_id=${req.session.userId} and van_id=${id}`
+        const session = await stripe.checkout.sessions.retrieve(sessionId)
 
-        if (van.length === 0) {
-            return res.status(404).json({ error: "The van you're trying to rate couldn't be found!" })
+        if (session.payment_status === 'paid') {
+            try {
+
+                const van = await sql`select * from vans where user_id=${req.session.userId} and van_id=${id}`
+
+                if (van.length === 0) {
+                    return res.status(404).json({ error: "The van you're trying to rate couldn't be found!" })
+                }
+
+                const newReview = { rating: rating, text: text }
+
+                const result = await sql`update vans 
+                set reviews = COALESCE(reviews, '[]'::jsonb) || ${newReview}::jsonb 
+                where van_id=${id}
+                returning host_id`
+
+                if (!result[0].host_id) {
+                    throw new Error
+                }
+
+                return res.status(200).json({ message: "Review registered!" })
+
+            } catch (err) {
+                console.log(err)
+                return res.status(400).json({ error: "There was an error while registring user rating for van!" })
+            }
+
         }
-
-        const newReview = { rating: rating, text: text }
-
-        const result = await sql`update vans 
-        set reviews = COALESCE(reviews, '[]'::jsonb) || ${newReview}::jsonb 
-        where van_id=${id}
-        returning host_id`
-
-        if (!result[0].host_id) {
-            throw new Error
-        }
-
-        return res.status(200).json({ message: "Review registered!" })
-
     } catch (err) {
         console.log(err)
-        return res.status(400).json({ error: "There was an error while registring user rating for van!" })
+        return res.status(400).json({ error: "There was an erro while fetching the session for your review!" })
     }
 }
 
@@ -334,9 +344,11 @@ export async function getHostReviews(req, res) {
 
 export async function releaseVan(req, res) {
     const { id, sessionId } = req.params
-    console.log(id, sessionId)
 
     try {
+        if (!req.session.userId) {
+            return res.status(401).json({ error: "You need to be logged in to release vans!" })
+        }
         const session = await stripe.checkout.sessions.retrieve(sessionId)
 
         if (session.payment_status === 'paid') {
