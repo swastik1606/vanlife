@@ -1,6 +1,6 @@
 import React from "react"
 import dayjs from "dayjs"
-import { Link, useLocation } from "react-router-dom"
+import { Link, useLocation, useNavigate } from "react-router-dom"
 import VanEl from "../components/vans/VanEl.jsx"
 import VanActionModal from "../components/vans/VanActionModal.jsx"
 import VanReviewPopup from "../components/vans/VanReviewPopup.jsx"
@@ -10,9 +10,8 @@ export default function RentedVans() {
     const [errorMsg, setErrorMsg] = React.useState('')
     const [isShown, setIsShown] = React.useState(false)
     const location = useLocation()
+    const navigate = useNavigate()
     const { hasPaid, id, sessionId } = location.state || {}
-    console.log(hasPaid)
-    const [justPaid, setJustPaid] = React.useState(hasPaid ? true : false)
     const today = dayjs()
 
     React.useEffect(() => {
@@ -22,24 +21,25 @@ export default function RentedVans() {
             setVans(data)
         }
         fetchVans()
-    }, [])
 
-    if (hasPaid) {
-        console.log(hasPaid)
-        const releaseVan = async () => {
-            const res = await fetch(`/api/vans/rent/release/${id}/${sessionId}`)
-            const data = await res.json()
-            console.log(data)
-            if (res.ok) {
-                setErrorMsg(data.message)
-                setJustPaid(false)
-            } else if (!res.ok) {
-                setErrorMsg(data.error)
+        if (hasPaid) {
+            console.log(hasPaid)
+            const releaseVan = async () => {
+                const res = await fetch(`/api/vans/rent/release/${id}/${sessionId}`)
+                const data = await res.json()
+                console.log(data)
+                if (res.ok) {
+                    setErrorMsg(data.message)
+                    navigate(location.pathname, { replace: true, state: null })
+                    fetchVans()
+                } else if (!res.ok) {
+                    setErrorMsg(data.error)
+                }
             }
-        }
 
-        releaseVan()
-    }
+            releaseVan()
+        }
+    }, [])
 
 
     return (
