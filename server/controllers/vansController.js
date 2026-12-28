@@ -289,7 +289,15 @@ export async function giveVanReview(req, res) {
                     return res.status(404).json({ error: "The van you're trying to rate couldn't be found!" })
                 }
 
-                const newReview = { rating: rating, text: text }
+                const user = await sql`select * from users where id=${req.session.userId}`
+
+                const date = new Date()
+
+                const month = date.toLocaleDateString('en-US', { month: 'long' })
+                const day = date.getDate()
+                const year = date.getFullYear()
+
+                const newReview = { rating: rating, text: text, name: user[0].name, date: `${month} ${day}, ${year}` }
 
                 const result = await sql`update vans 
                 set reviews = COALESCE(reviews, '[]'::jsonb) || ${newReview}::jsonb 
@@ -333,7 +341,7 @@ export async function getHostReviews(req, res) {
             return res.status(401).json({ error: "You need to be logged in to view host ratings!" })
         }
         const host = await sql`select * from hosts where user_id=${req.session.userId}`
-        const hostRatings = await sql`select reviews from vans where host_id=${host[0].host_id}`
+        const hostRatings = await sql`select reviews from vans where host_id=${host[0].host_id} and reviews is not null and reviews!= 'null'::jsonb`
 
         return res.status(200).json(hostRatings)
     } catch (err) {
