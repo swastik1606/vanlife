@@ -17,7 +17,12 @@ import NotFound from './pages/NotFound.jsx'
 import RentedVans from './pages/RentedVans.jsx'
 import Success from './pages/payment/Success.jsx'
 import Cancel from './pages/payment/Cancel.jsx'
+import HostVanLayout from './components/HostVanLayout.jsx'
 import { HostOnlyRoute, ProtectedRoute, PublicOnlyRoute } from './components/guards.jsx'
+import Details from './pages/host/van/Details.jsx'
+import Pricing from './pages/host/van/Pricing.jsx'
+import Photos from './pages/host/van/Photos.jsx'
+import VanReviews from './pages/host/van/Reviews.jsx'
 
 function App() {
   return (
@@ -40,6 +45,12 @@ function App() {
               <Route index element={<Dashboard />} />
               <Route element={<HostOnlyRoute />}>
                 <Route path='vans' element={<HostVans />} />
+                <Route path='vans/:id' element={<HostVanLayout />}>
+                  <Route index element={<Details />} />
+                  <Route path='pricing' element={<Pricing />} />
+                  <Route path='photos' element={<Photos />} />
+                  <Route path='reviews' element={<VanReviews />} />
+                </Route>
                 <Route path='vans/create' element={<CreateVan />} />
                 <Route path='vans/edit/:id' element={<EditVan />} />
                 <Route path='reviews' element={<Reviews />} />
@@ -48,7 +59,7 @@ function App() {
             <Route path='/success' element={<Success />} />
             <Route path='/cancel' element={<Cancel />} />
           </Route>
-          
+
           <Route path='*' element={<NotFound />} />
         </Route>
       </Routes>

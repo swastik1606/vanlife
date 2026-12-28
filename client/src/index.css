@@ -1080,6 +1080,12 @@ header nav #logout-btn {
   font-size: 0.8rem;
 }
 
+/* host van layout */
+
+.host-van-layout{
+  flex-grow: 1;
+}
+
 footer {
   position: relative;
   bottom: 0;

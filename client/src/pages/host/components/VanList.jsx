@@ -45,7 +45,7 @@ export default function VanList(props) {
                 </div>
                 <div className="right-div">
                     <Link to={`/host/vans/edit/${van.van_id}`}><p>Edit</p></Link>
-                    <Link to={`/vans/${van.van_id}`}><p>View</p></Link>
+                    <Link to={`/host/vans/${van.van_id}`}><p>View</p></Link>
                 </div>
                 <button onClick={() => delistVan(van.van_id)} id="remove-van-btn"><i className="fa-solid fa-xmark"></i></button>
             </div>
