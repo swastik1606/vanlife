@@ -5,7 +5,6 @@ import ReviewList from "../components/ReviewList.jsx"
 export default function Reviews() {
     const { van } = useOutletContext()
     const [allReviews, setAllReviews] = React.useState([])
-    console.log(van)
 
     React.useEffect(() => {
         if(!van?.van_id) return
@@ -22,8 +21,8 @@ export default function Reviews() {
     if(!van) return <h1>Loading...</h1>
 
     return (
-        <>
-            <ReviewList allReviews={allReviews}/>
-        </>
+        <div className="host-van-review">
+            {!allReviews.length===0 ? <ReviewList allReviews={allReviews}/> : <h3>This van currently has no reviews!</h3>}
+        </div>
     )
 }

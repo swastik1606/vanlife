@@ -1,6 +1,7 @@
 import React from "react"
 import { useOutletContext } from "react-router-dom"
 import ReviewList from "./components/ReviewList.jsx"
+import ReviewChart from "./components/ReviewChart.jsx"
 
 export default function Reviews() {
     const { allReviews } = useOutletContext()
@@ -13,61 +14,17 @@ export default function Reviews() {
     })
 
     const avgRating = Math.floor(allRatings.reduce((sum, rating) => sum + rating, 0) / allRatings.length * 100) / 100
-    const fiveStarRatings = allRatings.filter((rating) => rating === 5)
-    const fourStarRatings = allRatings.filter((rating) => rating === 4)
-    const threeStarRatings = allRatings.filter((rating) => rating === 3)
-    const twoStarRatings = allRatings.filter((rating) => rating === 2)
-    const oneStarRatings = allRatings.filter((rating) => rating === 1)
-
-    const reviewChart =
-        <div className='review-chart'>
-            <div className='review-line-div'>
-                <span>5 stars</span>
-                <div className='review-line'>
-                    <div style={{ width: `${Math.floor((fiveStarRatings.length / allRatings.length) * 100)}%` }} className='review-fill' />
-                </div>
-                <span>{Math.floor((fiveStarRatings.length / allRatings.length) * 100)} %</span>
-            </div>
-            <div className='review-line-div'>
-                <span>4 stars</span>
-                <div className='review-line'>
-                    <div style={{ width: `${Math.floor((fourStarRatings.length / allRatings.length) * 100)}%` }} className='review-fill' />
-                </div>
-                <span>{Math.floor((fourStarRatings.length / allRatings.length) * 100)} %</span>
-            </div>
-            <div className='review-line-div'>
-                <span>3 stars</span>
-                <div className='review-line'>
-                    <div style={{ width: `${Math.floor((threeStarRatings.length / allRatings.length) * 100)}%` }} className='review-fill' />
-                </div>
-                <span>{Math.floor((threeStarRatings.length / allRatings.length) * 100)} %</span>
-            </div>
-            <div className='review-line-div'>
-                <span>2 stars</span>
-                <div className='review-line'>
-                    <div style={{ width: `${Math.floor((twoStarRatings.length / allRatings.length) * 100)}%` }} className='review-fill' />
-                </div>
-                <span>{Math.floor((twoStarRatings.length / allRatings.length) * 100)} %</span>
-            </div>
-            <div className='review-line-div'>
-                <span>1 stars</span>
-                <div className='review-line'>
-                    <div style={{ width: `${Math.floor((oneStarRatings.length / allRatings.length) * 100)}%` }} className='review-fill' />
-                </div>
-                <span>{Math.floor((oneStarRatings.length / allRatings.length) * 100)} %</span>
-            </div>
-        </div>
 
     return (
         <div className="review-page-div">
             <h1>Your Reviews</h1>
             <div className='overall-rating-div'>
-                <h3>{avgRating}</h3>
+                <h3>{allReviews.length>0 ? avgRating : 'N/A'}</h3>
                 <i className='fa-solid fa-star' />
                 <span>overall rating</span>
             </div>
-            {reviewChart}
-            {!allReviews ? <h3>You don't have any reviews yet!</h3> : <ReviewList allReviews={allReviews} />}
+            {allReviews.length>0 ? <ReviewChart allRatings={allRatings}/> : null}
+            {allReviews.length===0 ? <h3>You don't have any reviews yet!</h3> : <ReviewList allReviews={allReviews} />}
         </div>
     )
 }

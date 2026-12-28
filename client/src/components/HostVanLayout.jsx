@@ -18,10 +18,12 @@ export default function HostVanLayout() {
     }, [])
 
     return (
-        <div className="host-van-layout">
-            <Link to='/host/vans'>Back to all Vans</Link>
-            <HostVanNav van={van} />
-            <Outlet context={{ allReviews, van }} />
+        <div className="host-van-page">
+            <span id="back-to-vans"><i className="fa-solid fa-arrow-left"></i><Link to='/host/vans'>Back to all Vans</Link></span>
+            <div className="host-van-div">
+                <HostVanNav van={van} />
+                <Outlet context={{ allReviews, van }} />
+            </div>
         </div>
     )
 }

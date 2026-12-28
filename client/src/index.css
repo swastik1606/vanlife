@@ -55,6 +55,7 @@ header h1 {
 
 header nav {
   display: flex;
+  align-items: center;
   gap: 12px;
 }
 
@@ -620,6 +621,7 @@ header nav #logout-btn {
 
 .vans-cards .van-card .van-info #type,
 .van-details-page #type,
+.host-van-nav-div #type,
 .rented-van-el #type {
   background-color: #115E59;
   color: #FFEAD0;
@@ -1008,36 +1010,40 @@ header nav #logout-btn {
   font-size: 1.5rem;
 }
 
-.review-page-div .review-div {
-  border-bottom: 1px solid #C7C7C7;
-  padding: 1em 0;
-}
+.review-page-div,
+.host-van-review {
+  .review-div {
+    border-bottom: 1px solid #C7C7C7;
+    padding: 1em 0;
+  }
 
-.review-page-div .review-div #review-text {
-  font-size: 0.85rem;
-}
+  .review-div #review-text {
+    font-size: 0.85rem;
+  }
 
-.review-page-div .review-div #stars {
-  color: #FF8C38;
-  font-size: 0.8rem;
-}
 
-.review-page-div .review-div .info-div {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.9rem;
-}
+  .review-div #stars {
+    color: #FF8C38;
+    font-size: 0.8rem;
+  }
 
-.review-page-div .review-div .info-div p {
-  font-weight: 500;
-  margin: 0;
-}
+  .review-div .info-div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+  }
 
-.review-page-div .review-div .info-div span {
-  font-weight: 500;
-  font-size: 0.8rem;
-  color: #8C8C8C;
+  .review-div .info-div p {
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .review-div .info-div span {
+    font-weight: 500;
+    font-size: 0.8rem;
+    color: #8C8C8C;
+  }
 }
 
 .review-page-div .overall-rating-div {
@@ -1056,7 +1062,7 @@ header nav #logout-btn {
   gap: 10px;
 }
 
-.review-page-div .review-chart .review-line-div{
+.review-page-div .review-chart .review-line-div {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1070,20 +1076,94 @@ header nav #logout-btn {
   background-color: #B9B9B9;
 }
 
-.review-page-div .review-chart .review-line-div .review-line .review-fill{
+.review-page-div .review-chart .review-line-div .review-line .review-fill {
   background-color: #FF8C38;
   height: 100%;
   border-radius: 12px;
 }
 
-.review-page-div .review-chart .review-line-div span{
+.review-page-div .review-chart .review-line-div span {
   font-size: 0.8rem;
 }
 
 /* host van layout */
 
-.host-van-layout{
+.host-van-page {
   flex-grow: 1;
+  padding: 0 1em;
+}
+
+.host-van-page #back-to-vans {
+  text-decoration: underline;
+  color: #201F1D;
+}
+
+.host-van-page #back-to-vans a {
+  display: inline;
+  font-size: 0.75rem;
+  margin-left: 3px;
+}
+
+.host-van-page #back-to-vans i {
+  color: #858585;
+  font-size: 0.6rem;
+}
+
+.host-van-page .host-van-div {
+  background-color: white;
+  padding: 2em 1em;
+  margin-top: 40px;
+}
+
+.host-van-page .host-van-div .host-van-nav-div {
+  display: flex;
+  flex-direction: column;
+}
+
+.host-van-page .host-van-div .host-van-nav-div .top-div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.host-van-page .host-van-div .host-van-nav-div .top-div {
+  img {
+    width: 45%;
+  }
+
+  #type {
+    align-self: flex-start;
+  }
+
+  h2,
+  p {
+    margin: 0;
+  }
+
+  .van-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+.host-van-page .host-van-div .host-van-nav-div .host-van-nav {
+  display: flex;
+  gap: 12px;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+.host-van-page .host-van-details{
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  font-size: 0.9rem;
+}
+
+.host-van-page .host-van-details p{
+  margin: 0;
 }
 
 footer {

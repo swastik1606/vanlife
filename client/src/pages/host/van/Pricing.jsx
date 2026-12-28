@@ -4,6 +4,6 @@ export default function Pricing() {
     const { van } = useOutletContext()
 
     return (
-        <p>${van.price}/day</p>
+        <p style={{margin: '0'}}><span style={{fontSize: "1.25rem"}}>${van.price}</span>/day</p>
     )
 }

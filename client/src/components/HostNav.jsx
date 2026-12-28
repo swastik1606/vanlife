@@ -5,7 +5,7 @@ export default function HostNav() {
         <nav className="host-nav">
             <NavLink to='.' end>Dashboard</NavLink>
             <NavLink to='vans'>Vans</NavLink>
-            <NavLink to='reviews'>Review</NavLink>
+            <NavLink to='reviews'>Reviews</NavLink>
         </nav>
     )
 }

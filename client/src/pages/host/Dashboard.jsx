@@ -51,7 +51,7 @@ export default function Dashboard() {
                         <div className="left-div">
                             <h3>Review Score </h3>
                             <span><i className="fa-solid fa-star"></i>
-                                <b>{Math.floor(allRatings.reduce((sum, rating) => sum + rating, 0) / allRatings.length * 100) / 100 || ""}</b>/5
+                                <b>{Math.floor(allRatings.reduce((sum, rating) => sum + rating, 0) / allRatings.length * 100) / 100 || 0}</b>/5
                             </span>
                         </div>
                         <p><Link to='reviews'>Details</Link></p>
