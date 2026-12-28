@@ -23,7 +23,7 @@ export function PublicOnlyRoute() {
 }
 
 export function HostOnlyRoute() {
-    const ctx = useOutletContext()
+    const { ctx, allReviews } = useOutletContext()
     const [errorMsg, setErrorMsg] = React.useState('')
 
     console.log('isHost:', ctx.user.isHost)
@@ -32,5 +32,5 @@ export function HostOnlyRoute() {
         return <Navigate to='/host' replace />
     }
 
-    return <Outlet context={{ ctx, errorMsg }} />
+    return <Outlet context={{ ctx, errorMsg, allReviews }} />
 }

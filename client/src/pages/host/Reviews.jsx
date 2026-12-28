@@ -1,18 +1,8 @@
 import React from "react"
+import { useOutletContext } from "react-router-dom"
 
 export default function Reviews() {
-    const [allReviews, setAllReviews] = React.useState([])
-
-    React.useEffect(() => {
-        const fetchReviews = async () => {
-            const res = await fetch(`/api/vans/host/reviews`)
-            const data = await res.json()
-            setAllReviews(data)
-        }
-
-        fetchReviews()
-    }, [])
-
+    const { allReviews } = useOutletContext()
     let reviewsArr = []
 
     allReviews.map((reviews) => {

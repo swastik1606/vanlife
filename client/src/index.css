@@ -184,7 +184,7 @@ header nav #logout-btn {
 
 .host-dash #greeting {
   padding-left: 0.75em;
-  margin-top: 55px;
+  margin-top: 20px;
   margin-bottom: 30px;
 }
 
@@ -208,7 +208,7 @@ header nav #logout-btn {
 
 .host-dash .review-div .fa-star {
   color: #FF8C38;
-  margin-right: -2px;
+  margin-right: 2px;
 }
 
 .host-dash .vans-div .top-div {

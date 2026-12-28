@@ -48,6 +48,7 @@ function App() {
             <Route path='/success' element={<Success />} />
             <Route path='/cancel' element={<Cancel />} />
           </Route>
+          
           <Route path='*' element={<NotFound />} />
         </Route>
       </Routes>

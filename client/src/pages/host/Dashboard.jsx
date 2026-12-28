@@ -4,8 +4,15 @@ import VanList from "./components/VanList.jsx"
 
 export default function Dashboard() {
     const [isHost, setIsHost] = React.useState(false)
-    const { user, errorMsg } = useOutletContext()
+    const { user, errorMsg, allReviews } = useOutletContext()
     const [errorTxt, setErrorTxt] = React.useState('')
+
+    const allRatings = []
+    allReviews.map((reviews) => {
+        reviews.reviews.map((review) => {
+            allRatings.push(Number(review.rating))
+        })
+    })
 
     React.useEffect(() => {
         const getHost = async () => {
@@ -43,7 +50,9 @@ export default function Dashboard() {
                     <div className="review-div">
                         <div className="left-div">
                             <h3>Review Score </h3>
-                            <span><i className="fa-solid fa-star"></i> <b>5.0</b>/5</span>
+                            <span><i className="fa-solid fa-star"></i>
+                                <b>{Math.floor(allRatings.reduce((sum, rating) => sum + rating, 0) / allRatings.length * 100) / 100}</b>/5
+                            </span>
                         </div>
                         <p><Link to='reviews'>Details</Link></p>
                     </div>
